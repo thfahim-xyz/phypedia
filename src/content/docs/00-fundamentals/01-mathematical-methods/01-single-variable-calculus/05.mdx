@@ -1,0 +1,216 @@
+---
+title: Integration
+---
+
+import Callout from '@components/Callout.astro';
+import Columns from '@components/Columns.astro';
+import Figure from '@components/Figure.astro';
+import Mermaid from '@components/Mermaid.astro';
+import Toggle from '@components/Toggle.astro';
+
+## Integral
+
+The integral is a mathematical operation that represents the accumulation of a quantity.
+
+**Indefinite Integral:** The indefinite integral of a function $f(x)$ is defined as
+
+$$
+    \int f(x) \, \mathrm d x = F(x) + C
+$$
+
+where $F^{\prime}(x) = f(x)$ and $C$ is an arbitrary constant of integration.
+
+**Definite Integral:** The definite integral of $f(x)$ over the interval $[a,b]$ is
+
+$$
+    \int_a^b f(x) \, \mathrm d x = \left[ \int f(x) \, \mathrm d x \right]_a^b = F(b) - F(a)
+$$
+
+It represents the signed area under the curve of $f(x)$ between $x = a$ and $x = b$.
+
+**Integrability:** A function is integrable over an interval if its integral exists and is finite.
+
+## Integrals of Elementary Functions
+
+For the following integrals, the constants of integration $C$ are omitted for compactness.
+
+**Constant:**
+
+$$
+    \int c \, \mathrm d x = cx
+$$
+
+**Power:**
+
+$$
+    \int x^n \, \mathrm d x = \frac{x^{n+1}}{n+1}
+    \qquad (n \neq -1)
+$$
+
+**Exponential:**
+
+$$
+    \int e^x \, \mathrm d x = e^x
+$$
+
+$$
+    \int a^x \, \mathrm d x = \frac{a^x}{\ln a}
+$$
+
+**Logarithmic:**
+
+$$
+    \int \frac{1}{x} \, \mathrm d x = \ln |x|
+$$
+
+**Trigonometric:**
+
+$$
+    \begin{aligned}
+        & \int \sin x \, \mathrm d x = -\cos x && \int \cos x \, \mathrm d x = \sin x \\[0.8em]
+        & \int \tan x \, \mathrm d x = -\ln|\cos x| && \int \cot x \, \mathrm d x = \ln|\sin x| \\[0.8em]
+        & \int \sec x \, \mathrm d x = \ln|\sec x+\tan x| && \int \csc x \, \mathrm d x = \ln|\csc x-\cot x| \\[0.8em]
+        & \int \sec^2 x \, \mathrm d x = \tan x && \int \csc^2 x \, \mathrm d x = -\cot x \\[0.8em]
+        & \int \sec x \tan x \, \mathrm d x = \sec x && \int \csc x \cot x \, \mathrm d x = -\csc x
+    \end{aligned}
+$$
+
+**Inverse Trigonometric:**
+
+$$
+\begin{aligned}
+    & \int \arcsin x \, \mathrm d x = x\arcsin x+\sqrt{1-x^2} && \int \arccos x \, \mathrm d x = x\arccos x-\sqrt{1-x^2} \\[0.8em]
+    & \int \arctan x \, \mathrm d x = x\arctan x-\frac{1}{2}\ln(1+x^2) && \int \operatorname{arccot} x \, \mathrm d x = x\operatorname{arccot} x+\frac{1}{2}\ln(1+x^2) \\[0.8em]
+    & \int \operatorname{arcsec} x \, \mathrm d x = x\operatorname{arcsec} x-\ln\left|x+\sqrt{x^2-1}\right| && \int \operatorname{arccsc} x \, \mathrm d x = x\operatorname{arccsc} x+\ln\left|x+\sqrt{x^2-1}\right|
+\end{aligned}
+$$
+
+**Additional Integrals:**
+
+$$
+    \begin{aligned}
+        & \int \frac{1}{\sqrt{1-x^2}} \, \mathrm d x = \arcsin x && \int \frac{-1}{\sqrt{1-x^2}} \, \mathrm d x = \arccos x \\[0.8em]
+        & \int \frac{1}{1+x^2} \, \mathrm d x = \arctan x && \int \frac{-1}{1+x^2} \, \mathrm d x = \operatorname{arccot} x
+    \end{aligned}
+$$
+
+$$
+    \begin{aligned}
+        & \int \frac{1}{a^2+x^2} \, \mathrm d x = \frac{1}{a} \arctan \frac{x}{a} && \boxed{\int \frac{1}{a^2-x^2} \, \mathrm d x = \frac{1}{2a} \ln \left| \frac{a+x}{a-x} \right|} \\[0.8em]
+        & \int \frac{1}{\sqrt{a^2-x^2}} \, \mathrm d x = \arcsin \frac{x}{a} && \boxed{\int \frac{1}{\sqrt{x^2 \pm a^2}} \, \mathrm d x = \ln \left| x + \sqrt{x^2 \pm a^2} \right|}
+    \end{aligned}
+$$
+
+$$
+\begin{aligned}
+    & \boxed{\int \sqrt{a^2-x^2} \, \mathrm d x = \frac{x}{2}\sqrt{a^2-x^2}+\frac{a^2}{2}\arcsin\left(\frac{x}{a}\right)} \\[0.8em]
+    & \boxed{\int \sqrt{x^2\pm a^2} \, \mathrm d x = \frac{x}{2}\sqrt{x^2\pm a^2} \pm\frac{a^2}{2}\ln\left|x+\sqrt{x^2\pm a^2}\right|}
+\end{aligned}
+$$
+
+## Integration by Substitution
+
+Integration by substitution is a method of integration in which a function is replaced by a new variable to simplify the integrand. It is the reverse application of the chain rule.
+
+For $u = g(x)$ and $\mathrm d u = g^{\prime}(x) \, \mathrm d x$,
+
+$$
+    \int f(g(x)) g^{\prime}(x) \, \mathrm d x
+    = \int f(u) \, \mathrm d u
+$$
+
+## Integration by Parts
+
+Integration by parts is a method of integration based on the product rule of differentiation. It is used to transform an integral of a product into a simpler integral.
+
+$$
+    \int u \, \mathrm d v = uv - \int v \, \mathrm d u
+$$
+
+For definite integrals,
+
+$$
+    \int_a^b u \, \mathrm d v = \left[uv\right]_a^b - \int_a^b v \, \mathrm d u
+$$
+
+## Integration by Partial Fractions
+
+Integration by partial fractions is a method of integrating rational functions by expressing them as sums of simpler rational functions.
+
+For a rational function $P(x)/Q(x)$, where $\deg P < \deg Q$, the function can be decomposed into partial fractions according to the factorization of $Q(x)$.
+
+## Improper Integrals
+
+An improper integral is a definite integral in which the interval of integration is infinite or the integrand is unbounded at one or more points within the interval.
+
+For an infinite upper limit,
+
+$$
+    \int_a^\infty f(x) \, \mathrm d x
+    = \lim_{b \to \infty} \int_a^b f(x) \, \mathrm d x
+$$
+
+For an integrand unbounded at $x = a$,
+
+$$
+    \int_a^b f(x) \, \mathrm d x
+    = \lim_{\varepsilon \to 0^+} \int_{a+\varepsilon}^b f(x) \, \mathrm d x
+$$
+
+**Convergence:** An improper integral converges if the corresponding limit exists and is finite; otherwise, it diverges.
+
+## Numerical Integration
+
+Numerical integration is the process of approximating a definite integral using numerical methods when an exact analytical solution is difficult or unavailable.
+
+For an integral over $[a,b]$, the interval is divided into $n$ subintervals of equal width
+
+$$
+    h = \frac{b-a}{n}
+$$
+
+Common numerical integration methods include the trapezoidal rule and Simpson's rule.
+
+**Trapezoidal Rule:**
+
+$$
+    \int_a^b f(x) \, \mathrm d x
+    \approx \frac{h}{2}
+    \left[
+        f(a) + 2\sum_{k=1}^{n-1} f(a+kh) + f(b)
+    \right]
+$$
+
+**Simpson's Rule:** For even $n$,
+
+$$
+    \int_a^b f(x) \, \mathrm d x
+    \approx \frac{h}{3}
+    \left[
+        f(a) + 4\sum_{\substack{k=1 \\ k \text{ odd}}}^{n-1} f(a+kh)
+        + 2\sum_{\substack{k=2 \\ k \text{ even}}}^{n-2} f(a+kh)
+        + f(b)
+    \right]
+$$
+
+## Fundamental Theorem of Calculus
+
+The Fundamental Theorem of Calculus establishes the relationship between differentiation and integration.
+
+**First Part:** If $f(x)$ is continuous on $[a,b]$, then the function
+
+$$
+    F(x) = \int_a^x f(t) \, \mathrm d t
+$$
+
+is differentiable, and
+
+$$
+    F^{\prime}(x) = f(x)
+$$
+
+**Second Part:** If $F(x)$ is an antiderivative of $f(x)$ on $[a,b]$, then
+
+$$
+    \int_a^b f(x) \, \mathrm d x = F(b) - F(a)
+$$

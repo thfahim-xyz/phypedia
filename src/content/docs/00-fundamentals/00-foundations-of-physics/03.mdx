@@ -1,0 +1,136 @@
+---
+title: Physical Quantities
+---
+
+import Callout from '@components/Callout.astro';
+import Columns from '@components/Columns.astro';
+import Figure from '@components/Figure.astro';
+import Mermaid from '@components/Mermaid.astro';
+import Toggle from '@components/Toggle.astro';
+
+## Physical Phenomena
+
+### Physical System
+
+A physical system is any collection of one or more physical objects, with a defined boundary (real or conceptual), chosen for analysis, whose internal interactions and exchanges of energy or matter with the surroundings can be studied using the laws of physics.
+
+Conceptually, a physical system is a portion of the physical universe chosen for analysis. Everything outside the physical system is the surroundings.
+
+**Properties:**
+
+- **Defined Boundary:** Separates the system from its surroundings for analysis. The boundary can be real (container) or conceptual (region of space, selected particles).
+- **Collection of Objects:** Contains one or more objects.
+- **Interactions Within and Across Boundaries:** Internal interactions define system behavior. Exchanges with surroundings allow application of physical laws.
+
+### Physical Object
+
+A physical object is any identifiable entity in the physical universe that can interact with other entities via the transfer of energy or matter.
+
+Conceptually, a physical object is a distinguishable portion of the physical universe that can be treated as a single entity in an analysis.
+
+**Properties:**
+
+- **Existence:** It exists in some region of space-time, even if that region is very small (point-like particle) or extended (macroscopic body).
+- **Identifiability:** It can be distinguished from other entities in the universe.
+- **Interactability:** It can exchange energy or matter with other objects.
+
+## Physical Quantity
+
+A physical quantity is a property of a material or system that can be quantified by measurement.
+
+A physical quantity can be expressed as a value which is the algebraic multiplication of a numerical value and a unit of measurement.
+
+$$
+    \boxed{q = \{q\} \cdot [q]}
+$$
+
+where:
+- $q$ is the physical quantity
+- $\{q\}$ is the numerical value of $q$
+- $[q]$ is the unit of $q$
+
+**Intensive Quantity:** Quantity whose magnitude does not depend on the size of the system or the amount of substance that was measured.
+
+**Extensive Quantity:** Quantity whose magnitude is proportional to the size of the system/substance.
+
+### Classification of Physical Quantities
+
+<Mermaid
+  label="Classification of Physical Quantities"
+  code={`flowchart LR
+    Root[Physical Quantities] --- T1[By Dependency]
+    Root --- T2[By Mathematical Nature]
+    Root --- T3[By System Size]
+    Root --- T4[By Naming Convention]
+
+    T1 --- S1[Fundamental]
+    T1 --- S2[Derived]
+
+    T2 --- S3[Scalar]
+    T2 --- S4[Vector]
+    T2 --- S5[Tensor]
+
+    T3 --- S6[Extensive]
+    T3 --- S7[Intensive]
+
+    T4 --- S8[Specific]
+    T4 --- S9[Molar]
+    T4 --- S10[Coefficient]`}
+/>
+
+#### By Dependency
+
+- **Fundamental Quantity:** Independent quantities defined on their own without needing other quantities.
+- **Derived Quantity:** Quantities formed by mathematically combining fundamental quantities.
+
+#### By Mathematical Nature
+
+- **Scaler Quantity:** Has magnitude only and follows standard algebra.
+- **Vector Quantity:** Has both magnitude and direction and follows vector algebra.
+- **Tensor Quantity:** Generalizes scalars and vectors with components that depend on coordinate directions or axes.
+
+#### By System Size
+
+- **Extensive Quantity:** Proportional to the amount of substance or size of the system. Examples: mass, volume, total energy, electric charge, heat capacity.
+- **Intensive Quantity:** Independent of the amount of substance or size of the system. Examples: temperature, pressure, density, refractive index, concentration.
+
+Dividing one extensive quantity by another always yields an intensive quantity.
+
+#### By Naming Convention
+
+- **Specific Quantity:** Indicates an extensive quantity divided by mass (per unit mass).
+- **Molar Quantity:** Indicates an extensive quantity divided by the amount of substance (per mole)
+- **Coefficient / Modulus:** A proportionality constant in a physical law that characterizes a specific material or interaction, which may or may not have units.
+
+An *index* is almost always a dimensionless ratio comparing a property of a material to a reference standard, or a pure numerical scale.
+
+## Physical Constants
+
+A physical constant is a non-varying quantity that appears in a theory or model of some physical phenomena.
+
+Below are some of the most used constants in physics.
+
+| Physical Constant                | Symbol         | Value                                                 |
+|----------------------------------|:--------------:|-------------------------------------------------------|
+| Speed of light                   | $c$            | $3 \times 10^8\ \mathrm{m\,s^{-1}}$                   |
+| Planck constant                  | $h$            | $6.626 \times 10^{-34}\ \mathrm{J\,s}$                |
+| Reduced Planck constant          | $\hbar$        | $h/2\pi = 1.0546 \times 10^{-34}\ \mathrm{J\,s}$      |
+| Vacuum permittivity              | $\epsilon_0$   | $8.854 \times 10^{-12}\ \mathrm{C^2\,N^{-1}\,m^{-2}}$ |
+| Vacuum permeability              | $\mu_0$        | $1.257 \times 10^{-6}\ \mathrm{N\,A^{-2}}$            |
+| Elementary charge                | $e$            | $1.6 \times 10^{-19}\ \mathrm{C}$                     |
+| Newtonian gravitational constant | $G$            | $6.67 \times 10^{-11}\ \mathrm{N\,m^2\,kg^{-2}}$      |
+| Avogadro constant                | $N_A$          | $6.023 \times 10^{23}\ \mathrm{mol^{-1}}$             |
+| Gas constant                     | $R$            | $8.314\ \mathrm{J\,K^{-1}\,mol^{-1}}$                 |
+| Boltzmann constant               | $k_B$          | $1.38 \times 10^{-23}\ \mathrm{J\,K^{-1}}$            |
+| Stefan-Boltzmann constant        | $\sigma$       | $5.67 \times 10^{-8}\ \mathrm{W\,m^{-2}\,K^{-4}}$     |
+| Electron mass                    | $m_e$          | $9.11 \times 10^{-31}\ \mathrm{kg}$                   |
+| Proton mass                      | $m_p$          | $1.673 \times 10^{-27}\ \mathrm{kg}$                  |
+| Neutron mass                     | $m_n$          | $1.675 \times 10^{-27}\ \mathrm{kg}$                  |
+| Bohr radius                      | $a_0$          | $5.29 \times 10^{-11}\ \mathrm{m}$                    |
+| Rydberg constant                 | $R_\infty$     | $10.97 \times 10^6\ \mathrm{m^{-1}}$                  |
+| Fine-structure constant          | $\alpha$       | $7.297 \times 10^{-3}$                                |
+| Atmospheric pressure             | $\mathrm{atm}$ | $1.013 \times 10^5\ \mathrm{Pa}$                      |
+| Atomic mass unit                 | $m_u$          | $1.66 \times 10^{-27}\ \mathrm{kg}$                   |
+| Coulomb constant                 | $k_e$          | $9 \times 10^9\ \mathrm{N\,m^2\,C^{-2}}$              |
+| Acceleration due to gravity      | $g$            | $9.8\ \mathrm{m\,s^{-2}}$                             |
+| Faraday constant                 | $F$            | $96500\ \mathrm{C\,mol^{-1}}$                         |

@@ -22,30 +22,32 @@
   --ph-header-height: 3.75rem;
 
   /* Dark theme (default until the theme script resolves the preference) */
-  --ph-bg: #0d0f14;
-  --ph-elevated: #151821;
+  --ph-bg: #121212;
+  --ph-elevated: #1a1a1a;
   --ph-hover: rgb(255 255 255 / 0.05);
-  --ph-glass: rgb(13 15 20 / 0.72);
-  --ph-border: #242836;
-  --ph-text: #c5cad6;
-  --ph-text-strong: #eceef3;
-  --ph-muted: #8b92a5;
+  --ph-glass: rgb(18 18 18 / 0.72);
+  --ph-border: #3d3d3d;
+  --ph-text: #d6d6d6;
+  --ph-text-strong: #f2f2f2;
+  --ph-muted: #b8b8b8;
   --ph-accent: #2563eb;
-  --ph-accent-text: #7aa7ff;
+  --ph-accent-strong: #1e40af;
+  --ph-accent-text: #9dbdff;
   --ph-accent-soft: rgb(37 99 235 / 0.16);
 }
 
 :root[data-theme='light'] {
-  --ph-bg: #fafaf8;
+  --ph-bg: #f7f7f7;
   --ph-elevated: #ffffff;
-  --ph-hover: rgb(0 0 0 / 0.045);
-  --ph-glass: rgb(250 250 248 / 0.75);
-  --ph-border: #e3e4e8;
-  --ph-text: #2a2d36;
-  --ph-text-strong: #12141a;
-  --ph-muted: #5d6372;
+  --ph-hover: rgb(0 0 0 / 0.05);
+  --ph-glass: rgb(247 247 247 / 0.75);
+  --ph-border: #c4c4c4;
+  --ph-text: #222222;
+  --ph-text-strong: #0f0f0f;
+  --ph-muted: #474747;
   --ph-accent: #2563eb;
-  --ph-accent-text: #1d4ed8;
+  --ph-accent-strong: #1e40af;
+  --ph-accent-text: #1e40af;
   --ph-accent-soft: rgb(37 99 235 / 0.09);
 }
 
@@ -173,6 +175,8 @@ h6 {
 
 h2 {
   font-size: clamp(1.4rem, 3vw, 1.65rem);
+  border-bottom: 1px solid var(--ph-border);
+  padding-bottom: 0.5rem;
 }
 h3 {
   font-size: clamp(1.15rem, 2.4vw, 1.3rem);
@@ -197,6 +201,7 @@ samp {
 
 .sl-markdown-content :is(p, li) {
   hyphens: auto;
+  text-wrap: pretty;
 }
 
 /* Quotes */

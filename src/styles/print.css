@@ -148,7 +148,7 @@
 
   /* Math stays black and never scrolls on paper. */
   mjx-container[display='true'] {
-    overflow: visible;
+    overflow: visible !important;
   }
 
   figure img {

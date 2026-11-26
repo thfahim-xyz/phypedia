@@ -3,6 +3,45 @@ title: Classical Thermodynamics
 description: "The macroscopic laws governing heat, work, energy, and thermodynamic systems."
 ---
 
+import Callout from '@components/Callout.astro';
+import Columns from '@components/Columns.astro';
+import Figure from '@components/Figure.astro';
+import Mermaid from '@components/Mermaid.astro';
+import Toggle from '@components/Toggle.astro';
+
 import Contents from '@components/Contents.astro';
 
+A study of heat, work, energy, and the fundamental laws governing macroscopic physical systems. This book develops the principles of thermal equilibrium, temperature, equations of state, energy conservation, and entropy, providing a framework for understanding the behavior and limitations of thermodynamic processes.
+
 <Contents />
+
+## List of Physical Quantities
+
+| Description                    | Common Symbols   | Expression                                             | SI Unit                           |
+|--------------------------------|------------------|--------------------------------------------------------|-----------------------------------|
+| Heat                           | $ Q $            | $ Q_{\mathrm{rev}} = \int T \, \mathrm d S $           | J                                 |
+| Work                           | $ W  $           | $ W = \int P \, \mathrm d V $                          | J                                 |
+| Temperature                    | $ T $            | $  $                                                   | K                                 |
+| Entropy                        | $ S $            | $ \Delta S = \int \dfrac{\delta Q_{\mathrm{rev}}}{T} $ | J K<sup>-1</sup>                  |
+| Pressure                       | $ P $            | $  $                                                   | Pa                                |
+| Volume                         | $ V $            | $  $                                                   | m<sup>-1</sup>                    |
+| Particle Number                | $ N $            | $  $                                                   | -                                 |
+| Amount of Substance            | $ n $            | $ n = \dfrac{N}{N_A} $                                 | mol                               |
+| Chemical Potential             | $ \mu $          | $  $                                                   | J                                 |
+| Internal Energy                | $ U $            | $ U(S, V, N) = TS - PV + \mu N $                       | J                                 |
+| Enthalpy                       | $ H $            | $ H(S, P, N) = U + PV $                                | J                                 |
+| Helmholtz Free Energy          | $ F, A $         | $ F(T, V, N) = U - TS $                                | J                                 |
+| Gibbs Free Energy              | $ G $            | $ G(P, T, N) = H - TS = U + PV - TS $                  | J                                 |
+| Heat Capacity                  | $ C $            | $  $                                                   | J K<sup>-1</sup>                  |
+| Molar Heat Capacity            | $ C_m $          | $  $                                                   | J K<sup>-1</sup> mol<sup>-1</sup> |
+| Specific Heat Capacity         | $ c $            | $  $                                                   | J K<sup>-1</sup> kg<sup>-1</sup>  |
+| Compressibility                | $ \beta $        | $  $                                                   |                                   |
+| Thermal Expansion Coefficients | $ \alpha $       | $  $                                                   |                                   |
+| Molar Mass                     | $ M $            | $  $                                                   | kg mol<sup>-1</sup>               |
+| Mass Density                   | $ \rho $         | $  $                                                   | kg m<sup>-3</sup>                 |
+| Heat Capacity Ratio            | $ \gamma $       | $  $                                                   | 1                                 |
+| Efficiency                     | $ \eta $         | $  $                                                   | 1                                 |
+| Heat Flux Density              | $ \mathbf q $    | $  $                                                   |                                   |
+| Heat Current                   | $ \Phi_q $       | $  $                                                   |                                   |
+| Thermal Conductivity           | $ k, \kappa $    | $  $                                                   |                                   |
+| Thermal Diffusivity            | $ a, \alpha, D $ | $  $                                                   |                                   |

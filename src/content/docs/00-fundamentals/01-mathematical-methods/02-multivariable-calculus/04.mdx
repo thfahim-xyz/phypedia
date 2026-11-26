@@ -1,0 +1,120 @@
+---
+title: Multivariable Integration
+---
+
+import Callout from '@components/Callout.astro';
+import Columns from '@components/Columns.astro';
+import Figure from '@components/Figure.astro';
+import Mermaid from '@components/Mermaid.astro';
+import Toggle from '@components/Toggle.astro';
+
+## Double Integral
+
+A double integral represents the integration of a scalar function over a two-dimensional region $R$.
+
+$$
+\iint_R f(x,y)\,\mathrm d A
+=
+\int_a^b\int_c^d f(x,y)\,\mathrm d y\,\mathrm d x
+$$
+
+For a rectangular region, the limits are independent. For a general region, the limits may depend on the other variable.
+
+In Cartesian coordinates, $\mathrm d A=\mathrm d x\,\mathrm d y$. In polar coordinates, $\mathrm d A = r\,\mathrm d r\,\mathrm d\theta$.
+
+## Triple Integral
+
+A triple integral represents the integration of a scalar function over a three-dimensional region $V$.
+
+$$
+\iiint_V f(x,y,z)\,\mathrm d V
+=
+\int_a^b\int_c^d\int_e^f
+f(x,y,z)\,\mathrm d z\,\mathrm d y\,\mathrm d x
+$$
+
+In Cartesian coordinates, $\mathrm d V=\mathrm d x\,\mathrm d y\,\mathrm d z$. In cylindrical coordinates,
+
+$$
+\mathrm d V = r\,\mathrm d r\,\mathrm d\theta\,\mathrm d z
+$$
+
+In spherical coordinates,
+
+$$
+\mathrm d V = r^2\sin\theta\,\mathrm d r\,\mathrm d\theta\,\mathrm d\varphi
+$$
+
+## Line Integral
+
+A line integral represents the integration of a scalar or vector field along a curve $C$.
+
+**Scalar Line Integral:**
+
+$$
+\int_C f(x,y,z)\,\mathrm d s
+$$
+
+**Vector Line Integral:**
+
+$$
+\int_C \mathbf A\cdot\mathrm d\mathbf r
+=
+\int_C (A_x\,\mathrm d x+A_y\,\mathrm d y+A_z\,\mathrm d z)
+$$
+
+For a parameterized curve $\mathbf r(t)$, $a\leq t\leq b$,
+
+$$
+\int_C f\,\mathrm d s
+=
+\int_a^b f(\mathbf r(t))\,|\mathbf r'(t)|\,\mathrm d t
+$$
+
+$$
+\int_C \mathbf A\cdot\mathrm d\mathbf r
+=
+\int_a^b \mathbf A(\mathbf r(t))\cdot\mathbf r'(t)\,\mathrm d t
+$$
+
+## Surface Integral
+
+A surface integral represents the integration of a scalar or vector field over a surface $S$.
+
+**Scalar Surface Integral:**
+
+$$
+\iint_S f(x,y,z)\,\mathrm d S
+$$
+
+**Vector Surface Integral (Flux):**
+
+$$
+\iint_S \mathbf A\cdot\mathrm d\mathbf S
+=
+\iint_S \mathbf A\cdot\hat{\mathbf n}\,\mathrm d S
+$$
+
+For a parameterized surface $\mathbf r(u,v)$,
+
+$$
+\mathrm d S =
+\left|
+\frac{\partial\mathbf r}{\partial u}
+\times
+\frac{\partial\mathbf r}{\partial v}
+\right|
+\,\mathrm d u\,\mathrm d v
+$$
+
+and
+
+$$
+\mathrm d\mathbf S =
+\left(
+\frac{\partial\mathbf r}{\partial u}
+\times
+\frac{\partial\mathbf r}{\partial v}
+\right)
+\,\mathrm d u\,\mathrm d v
+$$

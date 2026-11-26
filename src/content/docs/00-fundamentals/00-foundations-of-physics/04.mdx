@@ -1,0 +1,173 @@
+---
+title: Units and Dimensional Analysis
+---
+
+import Callout from '@components/Callout.astro';
+import Columns from '@components/Columns.astro';
+import Figure from '@components/Figure.astro';
+import Mermaid from '@components/Mermaid.astro';
+import Toggle from '@components/Toggle.astro';
+
+## Units
+
+A unit is a particular physical quantity, defined and adopted by convention, with which other quantities of the same kind are compared in order to express their values.
+
+A system of units selects a small set of independent base quantities and defines all other units from them by physical laws and fixed numerical conventions.
+
+### SI Base Units
+
+The International System of Units (SI) uses seven base quantities.
+
+| Quantity Name             | Unit Name | Unit Symbol    | Dimension        | Defining Constant                           |
+|---------------------------|-----------|:--------------:|:----------------:|---------------------------------------------|
+| Time                      | second    | $\mathrm s$    | $\mathsf T$      | caesium frequency $\Delta\nu_{\mathrm{Cs}}$ |
+| Length                    | metre     | $\mathrm m$    | $\mathsf L$      | speed of light $c$                          |
+| Mass                      | kilogram  | $\mathrm{kg}$  | $\mathsf M$      | Planck constant $h$                         |
+| Electric current          | ampere    | $\mathrm A$    | $\mathsf I$      | elementary charge $e$                       |
+| Thermodynamic temperature | kelvin    | $\mathrm K$    | $\mathsf \Theta$ | Boltzmann constant $k_B$                    |
+| Amount of substance       | mole      | $\mathrm{mol}$ | $\mathsf N$      | Avogadro constant $N_A$                     |
+| Luminous intensity        | candela   | $\mathrm{cd}$  | $\mathsf J$      | luminous efficacy $K_{cd}$                  |
+
+Their present definitions fix the numerical values of selected fundamental constants. Thus all SI units are ultimately traceable to fixed constants, not to material artifacts.
+
+### Derived Units
+
+A derived unit is formed algebraically from base units through a defining relation. Some common derived units are listed below.
+
+| Physical Quantity                 | Unit Name                | Symbol            | SI Base Unit Expression                    |
+|:----------------------------------|:-------------------------|:-----------------:|:-------------------------------------------|
+| **Area**                          | square meter             | $\mathrm{m}^2$    | $\mathrm{m}^2$                             |
+| **Volume**                        | cubic meter              | $\mathrm{m}^3$    | $\mathrm{m}^3$                             |
+| **Velocity**                      | meter per second         | $\mathrm{m/s}$    | $\mathrm{m \, s^{-1}}$                     |
+| **Acceleration**                  | meter per second squared | $\mathrm{m/s^2}$  | $\mathrm{m \, s^{-2}}$                     |
+| **Density**                       | kilogram per cubic meter | $\mathrm{kg/m^3}$ | $\mathrm{kg \, m^{-3}}$                    |
+| **Force**                         | newton                   | $\mathrm{N}$      | $\mathrm{kg \, m \, s^{-2}}$               |
+| **Pressure, Stress**              | pascal                   | $\mathrm{Pa}$     | $\mathrm{kg \, m^{-1} \, s^{-2}}$          |
+| **Work, Energy**                  | joule                    | $\mathrm{J}$      | $\mathrm{kg \, m^2 \, s^{-2}}$             |
+| **Power**                         | watt                     | $\mathrm{W}$      | $\mathrm{kg \, m^2 \, s^{-3}}$             |
+| **Momentum, Impulse**             | newton-second            | $\mathrm{N \, s}$ | $\mathrm{kg \, m \, s^{-1}}$               |
+| **Frequency**                     | hertz                    | $\mathrm{Hz}$     | $\mathrm{s^{-1}}$                          |
+| **Electric Charge**               | coulomb                  | $\mathrm{C}$      | $\mathrm{A \, s}$                          |
+| **Voltage, Potential Difference** | volt                     | $\mathrm{V}$      | $\mathrm{kg \, m^2 \, s^{-3} \, A^{-1}}$   |
+| **Resistance**                    | ohm                      | $\mathrm{\Omega}$ | $\mathrm{kg \, m^2 \, s^{-3} \, A^{-2}}$   |
+| **Capacitance**                   | farad                    | $\mathrm{F}$      | $\mathrm{kg^{-1} \, m^{-2} \, s^4 \, A^2}$ |
+| **Magnetic Flux**                 | weber                    | $\mathrm{Wb}$     | $\mathrm{kg \, m^2 \, s^{-2} \, A^{-1}}$   |
+| **Magnetic Flux Density**         | tesla                    | $\mathrm{T}$      | $\mathrm{kg \, s^{-2} \, A^{-1}}$          |
+| **Inductance**                    | henry                    | $\mathrm{H}$      | $\mathrm{kg \, m^2 \, s^{-2} \, A^{-2}}$   |
+
+### SI Prefixes
+
+An SI prefix is a unit prefix that precedes a basic unit of measure to indicate a multiple or submultiple of the unit.
+
+| Prefix | Symbol        | Base 10    | Decimal                                                         |
+|--------|:-------------:|-----------:|:----------------------------------------------------------------|
+| quetta | $\mathrm Q$   | $10^{30}$  | $1\, 000\, 000\, 000\, 000\, 000\, 000\, 000\, 000\, 000\, 000$ |
+| ronna  | $\mathrm R$   | $10^{27}$  | $1\, 000\, 000\, 000\, 000\, 000\, 000\, 000\, 000\, 000$       |
+| yotta  | $\mathrm Y$   | $10^{24}$  | $1\, 000\, 000\, 000\, 000\, 000\, 000\, 000\, 000$             |
+| zetta  | $\mathrm Z$   | $10^{21}$  | $1\, 000\, 000\, 000\, 000\, 000\, 000\, 000$                   |
+| exa    | $\mathrm E$   | $10^{18}$  | $1\, 000\, 000\, 000\, 000\, 000\, 000$                         |
+| peta   | $\mathrm P$   | $10^{15}$  | $1\, 000\, 000\, 000\, 000\, 000$                               |
+| tera   | $\mathrm T$   | $10^{12}$  | $1\, 000\, 000\, 000\, 000$                                     |
+| giga   | $\mathrm G$   | $10^{9}$   | $1\, 000\, 000\, 000$                                           |
+| mega   | $\mathrm M$   | $10^{6}$   | $1\, 000\, 000$                                                 |
+| kilo   | $\mathrm k$   | $10^{3}$   | $1\, 000$                                                       |
+| hecto  | $\mathrm h$   | $10^{2}$   | $100$                                                           |
+| deca   | $\mathrm{da}$ | $10^{1}$   | $10$                                                            |
+| —      | —             | $10^{0}$   | $1$                                                             |
+| deci   | $\mathrm d$   | $10^{-1}$  | $0.1$                                                           |
+| centi  | $\mathrm c$   | $10^{-2}$  | $0.01$                                                          |
+| milli  | $\mathrm m$   | $10^{-3}$  | $0.001$                                                         |
+| micro  | $\mathrm μ$   | $10^{-6}$  | $0.000\, 001$                                                   |
+| nano   | $\mathrm n$   | $10^{-9}$  | $0.000\, 000\, 001$                                             |
+| pico   | $\mathrm p$   | $10^{-12}$ | $0.000\, 000\, 000\, 001$                                       |
+| femto  | $\mathrm f$   | $10^{-15}$ | $0.000\, 000\, 000\, 000\, 001$                                 |
+| atto   | $\mathrm a$   | $10^{-18}$ | $0.000\, 000\, 000\, 000\, 000\, 001$                           |
+| zepto  | $\mathrm z$   | $10^{-21}$ | $0.000\, 000\, 000\, 000\, 000\, 000\, 001$                     |
+| yocto  | $\mathrm y$   | $10^{-24}$ | $0.000\, 000\, 000\, 000\, 000\, 000\, 000\, 001$               |
+| ronto  | $\mathrm r$   | $10^{-27}$ | $0.000\, 000\, 000\, 000\, 000\, 000\, 000\, 000\, 001$         |
+| quecto | $\mathrm q$   | $10^{-30}$ | $0.000\, 000\, 000\, 000\, 000\, 000\, 000\, 000\, 000\, 001$   |
+
+SI prefixes allow us to write measurements of physical quantities in a compact way.
+
+## Dimensions
+
+The dimension of a quantity is its dependence on the chosen base quantities, ignoring the particular choice of units.
+
+Dimensions are denoted by square brackets. In International System of Units (SI), the dimensions of a quantity $q$ are expressed as
+
+$$
+    \boxed{[q]=\mathsf M^a \mathsf L^b \mathsf T^c \mathsf I^d \mathsf \theta^e \mathsf N^f \mathsf J^g}
+$$
+
+where $a,b,c,d,e,f,g$ are rational exponents.
+
+In mechanics, the commonly used base dimensions are mass $\mathsf M$, length $\mathsf L$, and time $\mathsf T$.
+
+$$
+    [q] = \mathsf M^a \mathsf L^b \mathsf T^c
+$$
+
+A dimensionless quantity has $[q]=1$. Angles, ratios, counts are dimensionless.
+
+Dimensionless does not mean unitless in practice: radian and steradian mark the kind of dimensionless quantity. Only quantities of the same kind can be added or equated; conversion never changes the dimension.
+
+### Principle of Dimensional Homogeneity
+
+Every physically meaningful equation must be dimensionally homogeneous: all additive terms must have the same dimension.
+
+$$
+    \boxed{A=B+C\implies [A]=[B]=[C]}
+$$
+
+In particular, arguments of exponential, logarithmic, trigonometric, and other transcendental functions must be dimensionless.
+
+$$
+    \boxed{[x]=1\, \text{for}\, e^x,\, \ln x,\, \sin x,\, \cos x}
+$$
+
+The principle of dimensional homogeneity is a necessary condition for the correctness of an equation. It can be used to check the plausibility of derived equations and computations. However, it is not sufficient: a wrong dimensionless factor cannot be detected dimensionally.
+
+Dimensional analysis also constrains unit conversion of derived quantities. If length is rescaled by $\lambda_L$, mass by $\lambda_M$, and time by $\lambda_T$, then for a quantity $q$,
+
+$$
+    q \propto \mathsf M^a \mathsf L^b \mathsf T^c
+    \implies q \to \lambda_M^a \lambda_L^b \lambda_T^c \, q
+$$
+
+## Buckingham Pi Theorem
+
+When many variables enter a problem, dimensional homogeneity reduces them to fewer dimensionless groups.
+
+If a relation involves $n$ dimensional variables built from $k$ independent base dimensions, it can be rewritten as a relation among $n-k$ independent dimensionless products $\Pi_i$:
+
+$$
+    \boxed{f(q_1,\ldots,q_n)=0\implies F(\Pi_1,\ldots,\Pi_{n-k})=0}
+$$
+
+Each group satisfies:
+
+$$
+    \boxed{\Pi_i=\prod_{j=1}^n q_j^{a_{ij}},\quad [\Pi_i]=1}
+$$
+
+For pendulum period with variables $(\tau,l,g,m)$, $n=4$ and $k=3$ ($\mathsf M,\mathsf L,\mathsf T$), so only one independent dimensionless group exists:
+
+$$
+    \boxed{\Pi=\tau\sqrt{\frac{g}{l}}}
+$$
+
+$$
+    \implies \tau\sqrt{\frac{g}{l}}=\text{constant}
+$$
+
+which reproduces the square-root law. The theorem organizes experiments and scaling laws but does not supply the unknown function $F$.
+
+## Limitations and Remarks
+
+Dimensional analysis cannot determine dimensionless constants, distinguish quantities with identical dimensions, or supply missing variables.
+
+For example: Energy, torque, and heat share $\mathsf M\mathsf L^2\mathsf T^{-2}$, yet torque is not energy. Frequency and angular velocity share $\mathsf T^{-1}$ in ordinary treatment, although radian bookkeeping distinguishes them when needed.
+
+Natural units set selected constants to unity, for example $c=\hbar=1$. This simplifies equations but hides dimensions; restoring them requires tracking powers of $c$ and $\hbar$ through $[E]=[m]c^2$ and $[E][t]=[\hbar]$.
+
+

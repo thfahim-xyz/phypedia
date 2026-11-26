@@ -35,6 +35,18 @@ const { code, label = 'Diagram' } = Astro.props;
     margin: 0;
     text-align: start;
   }
+
+  /* Optional: Fine-tune border and line thickness */
+  phypedia-mermaid :global(.node rect),
+  phypedia-mermaid :global(.node polygon),
+  phypedia-mermaid :global(.node circle),
+  phypedia-mermaid :global(.node path) {
+    stroke-width: 2px !important;
+  }
+
+  phypedia-mermaid :global(.edgePath .path) {
+    stroke-width: 2px !important;
+  }
 </style>
 
 <script>
@@ -43,7 +55,26 @@ const { code, label = 'Diagram' } = Astro.props;
   let mermaidPromise: Promise<MermaidApi> | undefined;
   let counter = 0;
 
-  const currentTheme = () => (document.documentElement.dataset.theme === 'dark' ? 'dark' : 'neutral');
+  const isDark = () => document.documentElement.dataset.theme === 'dark';
+
+  const getThemeVariables = () =>
+    isDark()
+      ? {
+          primaryColor: '#0f172a',
+          primaryBorderColor: '#60a5fa',
+          primaryTextColor: '#f8fafc',
+          lineColor: '#9ca3af',
+          edgeLabelBackground: '#0f172a',
+          tertiaryTextColor: '#d1d5db',
+        }
+      : {
+          primaryColor: '#f1f5f9',
+          primaryBorderColor: '#2563eb',
+          primaryTextColor: '#1e293b',
+          lineColor: '#6b7280',
+          edgeLabelBackground: '#ffffff',
+          tertiaryTextColor: '#4b5563',
+        };
 
   const loadMermaid = () =>
     (mermaidPromise ??= import('mermaid').then((module) => module.default));
@@ -75,7 +106,17 @@ const { code, label = 'Diagram' } = Astro.props;
         mermaid.initialize({
           startOnLoad: false,
           securityLevel: 'strict',
-          theme: currentTheme(),
+          theme: 'base',
+          look: 'classic',
+          flowchart: {
+            padding: 4,
+            nodeSpacing: 20,   // Vertical gap between sibling boxes (default: 50)
+            rankSpacing: 30,   // Horizontal gap between levels (default: 50)
+          },
+          themeVariables: {
+            fontsize: '12px',
+            ...getThemeVariables(),
+          },
           fontFamily: 'Inter, system-ui, sans-serif',
         });
         const { svg } = await mermaid.render(`phypedia-mermaid-${counter++}`, code);

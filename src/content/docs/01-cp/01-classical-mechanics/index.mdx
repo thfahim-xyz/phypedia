@@ -3,23 +3,29 @@ title: Classical Mechanics
 description: "The motion of bodies and the forces governing their dynamics."
 ---
 
+import Callout from '@components/Callout.astro';
+import Columns from '@components/Columns.astro';
+import Figure from '@components/Figure.astro';
+import Mermaid from '@components/Mermaid.astro';
+import Toggle from '@components/Toggle.astro';
+
 import Contents from '@components/Contents.astro';
 
-Classical mechanics is the branch of physics that studies the motion of macroscopic objects and the forces that govern them. It describes everything from falling apples and planetary orbits to machines, fluids, and rigid bodies. Built on the ideas of motion, force, energy, and momentum, classical mechanics provides the mathematical framework for understanding how physical systems evolve in space and time. Despite being superseded by relativity and quantum mechanics in extreme regimes, it remains extraordinarily accurate for most everyday phenomena and forms one of the foundational pillars of physics.
+The motion of physical bodies, from individual particles to extended systems, lies at the heart of classical mechanics. Built upon the fundamental laws of motion, the subject examines the relationships between forces, momentum, and energy, alongside the principles governing rotational motion, oscillations, and dynamical systems.
 
 <Contents />
 
 ## List of Physical Quantities
 
-| Description          | Common Symbols                    | Definition                                                                 | SI Unit            |
+| Description          | Common Symbols                    | Expression                                                                 | SI Unit            |
 |----------------------|:---------------------------------:|----------------------------------------------------------------------------|--------------------|
-| Time                 | $ t $                             | $ t \in \mathbb{R} $                                                   | s                  |
-| Linear Coordinates   | $ x, y, z  $                      | $  $                                            | m                  |
-| Angular Coordinates  | $ \theta, \varphi, \alpha $       | $  $           | rad                |
-| Mass                 | $ m $                             | $  $                                                   | kg                 |
+| Time                 | $ t $                             | $ t \in \mathbb{R} $                                                       | s                  |
+| Linear Coordinates   | $ x, y, z  $                      | $  $                                                                       | m                  |
+| Angular Coordinates  | $ \theta, \varphi, \alpha $       | $  $                                                                       | rad                |
+| Mass                 | $ m $                             | $  $                                                                       | kg                 |
 | Position Vector      | $ \mathbf{r} $                    | $ \mathbf{r} \in \mathbb{R}^3 $                                            | m                  |
 | Displacement         | $ \Delta \mathbf{r}, \mathbf{s} $ | $ \Delta \mathbf{r} = \int \mathrm{d} \mathbf{r} $                         | m                  |
-| Distance             | $ s $                             | $ s = \int \Vert \dot{\mathbf r} \Vert \, \mathrm d t $                  | m                  |
+| Distance             | $ s $                             | $ s = \int \Vert \dot{\mathbf r} \Vert \, \mathrm d t $                    | m                  |
 | Velocity             | $ \mathbf{v} $                    | $ \mathbf{v} = \dot{\mathbf{r}} $                                          | m s<sup>-1</sup>   |
 | Speed                | $ v $                             | $ v = \Vert \mathbf{v} \Vert $                                             | m s<sup>-1</sup>   |
 | Acceleration         | $ \mathbf{a} $                    | $ \mathbf{a} = \dot{\mathbf{v}} $                                          | m s<sup>-2</sup>   |
@@ -49,23 +55,3 @@ Classical mechanics is the branch of physics that studies the motion of macrosco
 | Phase Velocity       | $ \mathbf{v}_p $                  | $ \mathbf{v}_p = \dfrac{\omega}{k^2} \mathbf{k} $                          | m s<sup>-1</sup>   |
 | Group Velocity       | $ \mathbf{v}_g $                  | $ \mathbf {v}\_g = \nabla_{\mathbf{k}} \, \omega $                         | m s<sup>-1</sup>   |
 | Path Length          | $ s $                             | $ s = \int v_p \, \mathrm{d} t $                                           | m                  |
-| Mass Density         | $ \rho $                          | $  $                                                                       | kg m<sup>-3</sup>  |
-| Normal Stress        | $ \sigma $                        | $  $                                                                       |                    |
-| Pressure             | $ P $                             | $  $                                                                       |                    |
-| Shear Stress         | $ \tau $                          | $  $                                                                       |                    |
-| Normal Strain        | $ \varepsilon $                   | $  $                                                                       |                    |
-| Volumetric Strain    | $ \delta $                        | $  $                                                                       |                    |
-| Shear Strain         | $ \gamma $                        | $  $                                                                       |                    |
-| Young's Modulus      | $ Y $                             | $  $                                                                       |                    |
-| Bulk Modulus         | $ B $                             | $  $                                                                       |                    |
-| Shear Modulus        | $ G $                             | $  $                                                                       |                    |
-| Poisson's Ratio      | $ \nu $                           | $  $                                                                       |                    |
-| Relative Density     | $ R.D $                           | $  $                                                                       |                    |
-| Surface Tension      | $ \gamma $                        | $  $                                                                       |                    |
-| Vorticity            | $ \boldsymbol \omega $            | $  $                                                                       |                    |
-| Velocity Potential   | $ \phi $                          | $  $                                                                       |                    |
-| Mass Flow Rate       | $ q_m $                           | $  $                                                                       |                    |
-| Volume Flow Rate     | $ q_V $                           | $  $                                                                       |                    |
-| Kinematic Viscosity  | $ \nu $                           | $  $                                                                       |                    |
-| Dynamic Viscosity    | $ \mu $                           | $  $                                                                       |                    |
-| Reynolds Number      | $ \mathrm{Re} $                   | $  $                                                                       |                    |

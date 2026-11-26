@@ -1,3 +1,0 @@
----
-title: Integral Equations
----
