@@ -39,12 +39,12 @@ const { toc } = Astro.locals.starlightRoute;
     width: 2.5rem;
     height: 2.5rem;
     margin-inline-start: auto;
-    border: 1px solid var(--ph-border);
+    border: 1px solid var(--phy-border);
     border-radius: 999px;
-    background: var(--ph-glass);
+    background: var(--phy-glass);
     -webkit-backdrop-filter: blur(12px);
     backdrop-filter: blur(12px);
-    color: var(--ph-muted);
+    color: var(--phy-muted);
     cursor: pointer;
     list-style: none;
     transition: color 0.15s ease, border-color 0.15s ease;
@@ -54,11 +54,11 @@ const { toc } = Astro.locals.starlightRoute;
   }
   summary:hover,
   .toc[open] summary {
-    color: var(--ph-accent-text);
-    border-color: var(--ph-accent);
+    color: var(--phy-accent-text);
+    border-color: var(--phy-accent);
   }
   summary:focus-visible {
-    outline: 2px solid var(--ph-accent);
+    outline: 2px solid var(--phy-accent);
     outline-offset: 2px;
   }
   .panel {
@@ -68,22 +68,22 @@ const { toc } = Astro.locals.starlightRoute;
     margin-block-start: 0.5rem;
     padding: 0.75rem 1rem;
     overflow-y: auto;
-    border: 1px solid var(--ph-border);
+    border: 1px solid var(--phy-border);
     border-radius: 0.75rem;
-    background: var(--ph-elevated);
+    background: var(--phy-elevated);
     box-shadow: 0 12px 32px -12px rgb(0 0 0 / 0.35);
   }
   /* Neutral entries: muted text, with the active heading in strong text instead of accent blue. */
   .panel :global(starlight-toc a) {
-    color: var(--ph-muted);
+    color: var(--phy-muted);
     text-decoration: none;
     transition: color 0.15s ease;
   }
   .panel :global(starlight-toc a:hover) {
-    color: var(--ph-text-strong);
+    color: var(--phy-text-strong);
   }
   .panel :global(starlight-toc a[aria-current='true']) {
-    color: var(--ph-text-strong);
+    color: var(--phy-text-strong);
     font-weight: 600;
   }
 </style>

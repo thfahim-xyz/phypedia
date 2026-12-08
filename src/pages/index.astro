@@ -25,11 +25,11 @@ import { withBase } from '../lib/paths';
     justify-content: center;
     padding-block: clamp(3rem, 10vh, 7rem);
     text-align: center;
-    background: radial-gradient(60% 50% at 50% 35%, var(--ph-accent-soft), transparent 70%);
+    background: radial-gradient(60% 50% at 50% 35%, var(--phy-accent-soft), transparent 70%);
   }
   .eyebrow {
     margin: 0 0 1rem;
-    color: var(--ph-muted);
+    color: var(--phy-muted);
     font-size: 0.8125rem;
     letter-spacing: 0.18em;
     text-transform: uppercase;
@@ -41,12 +41,12 @@ import { withBase } from '../lib/paths';
     font-weight: 500;
     line-height: 1;
     letter-spacing: -0.01em;
-    color: var(--ph-text-strong);
+    color: var(--phy-text-strong);
   }
   .lede {
     max-width: 34rem;
     margin: 1.5rem 0 0;
-    color: var(--ph-muted);
+    color: var(--phy-muted);
     font-size: clamp(1.05rem, 2.2vw, 1.25rem);
     line-height: 1.6;
   }
@@ -62,27 +62,56 @@ import { withBase } from '../lib/paths';
     align-items: center;
     min-height: 2.75rem;
     padding: 0.6rem 1.4rem;
-    border: 1px solid var(--ph-border);
+    border: 1px solid var(--phy-border);
     border-radius: 999px;
-    color: var(--ph-text);
+    color: var(--phy-text);
     font-weight: 500;
     text-decoration: none;
     transition: border-color 0.15s ease, background-color 0.15s ease;
   }
   .button:hover {
-    border-color: var(--ph-accent);
-    background: var(--ph-hover);
+    border-color: var(--phy-accent);
+    background: var(--phy-hover);
   }
   .button:focus-visible {
-    outline: 2px solid var(--ph-accent);
+    outline: 2px solid var(--phy-accent);
     outline-offset: 3px;
   }
   .button.primary {
-    border-color: var(--ph-accent);
-    background: var(--ph-accent);
+    border-color: var(--phy-accent);
+    background: var(--phy-accent);
     color: #fff;
   }
   .button.primary:hover {
-    background: color-mix(in srgb, var(--ph-accent) 88%, #000);
+    background: color-mix(in srgb, var(--phy-accent) 88%, #000);
+  }
+
+  /* Star field around the hero */
+  .hero {
+    position: relative;
+    isolation: isolate;
+  }
+  .hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background-image:
+      radial-gradient(1.5px 1.5px at 12% 22%, var(--phy-text-strong) 50%, transparent 52%),
+      radial-gradient(1px 1px at 27% 68%, var(--phy-text-strong) 50%, transparent 52%),
+      radial-gradient(1px 1px at 38% 14%, var(--phy-text-strong) 50%, transparent 52%),
+      radial-gradient(1.5px 1.5px at 61% 80%, var(--phy-text-strong) 50%, transparent 52%),
+      radial-gradient(1px 1px at 73% 30%, var(--phy-text-strong) 50%, transparent 52%),
+      radial-gradient(1px 1px at 84% 62%, var(--phy-text-strong) 50%, transparent 52%),
+      radial-gradient(1.5px 1.5px at 91% 18%, var(--phy-text-strong) 50%, transparent 52%),
+      radial-gradient(1px 1px at 8% 85%, var(--phy-text-strong) 50%, transparent 52%),
+      radial-gradient(1px 1px at 52% 46%, var(--phy-text-strong) 50%, transparent 52%);
+    opacity: 0.35;
+    /* Fade the stars out toward the centre so the title stays clean. */
+    -webkit-mask-image: radial-gradient(75% 65% at 50% 50%, transparent 25%, #000 85%);
+    mask-image: radial-gradient(75% 65% at 50% 50%, transparent 25%, #000 85%);
+  }
+  :global(:root[data-theme='light']) .hero::before {
+    opacity: 0.18;
   }
 </style>

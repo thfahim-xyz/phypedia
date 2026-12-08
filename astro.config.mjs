@@ -61,5 +61,14 @@ export default defineConfig({
           "try{if(localStorage.getItem('phypedia-sidebar')==='collapsed')document.documentElement.dataset.sidebar='collapsed'}catch(e){}",
       },
     ],
-  }), mdx()],
+    expressiveCode: {
+      themes: ['github-dark-default', 'github-light-default'],
+      styleOverrides: {
+        borderRadius: '0.5rem',
+        codeFontFamily: "'JetBrains Mono', ui-monospace, monospace",
+        uiFontFamily: "'Inter', system-ui, sans-serif",
+      },
+    },
+  }),
+  mdx()],
 });

@@ -12,43 +12,46 @@
 
 :root {
   /* Typography */
-  --ph-font-sans: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
-  --ph-font-display: 'Playfair Display', Georgia, 'Times New Roman', serif;
-  --ph-font-mono: 'JetBrains Mono', ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
+  --phy-font-sans: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --phy-font-display: 'Playfair Display', Georgia, 'Times New Roman', serif;
+  --phy-font-mono: 'JetBrains Mono', ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
 
   /* Layout */
-  --ph-sidebar-width: 20rem;
-  --ph-content-width: 55rem;
-  --ph-header-height: 3.75rem;
+  --phy-sidebar-width: 20rem;
+  --phy-content-width: 55rem;
+  --phy-header-height: 3.75rem;
 
   /* Dark theme (default until the theme script resolves the preference) */
-  --ph-bg: #121212;
-  --ph-elevated: #1a1a1a;
-  --ph-hover: rgb(255 255 255 / 0.05);
-  --ph-glass: rgb(18 18 18 / 0.72);
-  --ph-border: #3d3d3d;
-  --ph-text: #d6d6d6;
-  --ph-text-strong: #f2f2f2;
-  --ph-muted: #b8b8b8;
-  --ph-accent: #2563eb;
-  --ph-accent-strong: #1e40af;
-  --ph-accent-text: #9dbdff;
-  --ph-accent-soft: rgb(37 99 235 / 0.16);
+  --phy-bg: #121212;
+  --phy-elevated: #1a1a1a;
+  --phy-hover: rgb(255 255 255 / 0.05);
+  --phy-glass: rgb(18 18 18 / 0.72);
+  --phy-border: #3d3d3d;
+  --phy-text: #d6d6d6;
+  --phy-text-strong: #f2f2f2;
+  --phy-muted: #b8b8b8;
+  --phy-accent: #2563eb;
+  --phy-accent-strong: #1e40af;
+  --phy-accent-text: #9dbdff;
+  --phy-accent-soft: rgb(37 99 235 / 0.16);
+
+  accent-color: var(--phy-accent);
+  caret-color: var(--phy-accent);
 }
 
 :root[data-theme='light'] {
-  --ph-bg: #f7f7f7;
-  --ph-elevated: #ffffff;
-  --ph-hover: rgb(0 0 0 / 0.05);
-  --ph-glass: rgb(247 247 247 / 0.75);
-  --ph-border: #c4c4c4;
-  --ph-text: #222222;
-  --ph-text-strong: #0f0f0f;
-  --ph-muted: #474747;
-  --ph-accent: #2563eb;
-  --ph-accent-strong: #1e40af;
-  --ph-accent-text: #1e40af;
-  --ph-accent-soft: rgb(37 99 235 / 0.09);
+  --phy-bg: #f7f7f7;
+  --phy-elevated: #ffffff;
+  --phy-hover: rgb(0 0 0 / 0.05);
+  --phy-glass: rgb(247 247 247 / 0.75);
+  --phy-border: #c4c4c4;
+  --phy-text: #222222;
+  --phy-text-strong: #0f0f0f;
+  --phy-muted: #474747;
+  --phy-accent: #2563eb;
+  --phy-accent-strong: #1e40af;
+  --phy-accent-text: #1e40af;
+  --phy-accent-soft: rgb(37 99 235 / 0.09);
 }
 
 /* -------------------------------------------------------------------------- */
@@ -56,28 +59,28 @@
 /* -------------------------------------------------------------------------- */
 
 :root {
-  --sl-font: var(--ph-font-sans);
-  --sl-font-mono: var(--ph-font-mono);
+  --sl-font: var(--phy-font-sans);
+  --sl-font-mono: var(--phy-font-mono);
   --sl-text-body: 1rem;
   --sl-line-height: 1.75;
 
-  --sl-nav-height: var(--ph-header-height);
-  --sl-sidebar-width: var(--ph-sidebar-width);
-  --sl-content-width: var(--ph-content-width);
+  --sl-nav-height: var(--phy-header-height);
+  --sl-sidebar-width: var(--phy-sidebar-width);
+  --sl-content-width: var(--phy-content-width);
 
-  --sl-color-bg: var(--ph-bg);
-  --sl-color-bg-nav: var(--ph-glass);
-  --sl-color-bg-sidebar: var(--ph-bg);
-  --sl-color-bg-inline-code: var(--ph-elevated);
-  --sl-color-text: var(--ph-text);
-  --sl-color-white: var(--ph-text-strong);
-  --sl-color-text-accent: var(--ph-accent-text);
-  --sl-color-accent: var(--ph-accent);
-  --sl-color-accent-high: var(--ph-accent-text);
-  --sl-color-accent-low: var(--ph-accent-soft);
-  --sl-color-hairline: var(--ph-border);
-  --sl-color-hairline-light: var(--ph-border);
-  --sl-color-hairline-shade: var(--ph-border);
+  --sl-color-bg: var(--phy-bg);
+  --sl-color-bg-nav: var(--phy-glass);
+  --sl-color-bg-sidebar: var(--phy-bg);
+  --sl-color-bg-inline-code: var(--phy-elevated);
+  --sl-color-text: var(--phy-text);
+  --sl-color-white: var(--phy-text-strong);
+  --sl-color-text-accent: var(--phy-accent-text);
+  --sl-color-accent: var(--phy-accent);
+  --sl-color-accent-high: var(--phy-accent-text);
+  --sl-color-accent-low: var(--phy-accent-soft);
+  --sl-color-hairline: var(--phy-border);
+  --sl-color-hairline-light: var(--phy-border);
+  --sl-color-hairline-shade: var(--phy-border);
 }
 
 /* -------------------------------------------------------------------------- */
@@ -90,9 +93,9 @@ html {
 }
 
 body {
-  background: var(--ph-bg);
-  color: var(--ph-text);
-  font-family: var(--ph-font-sans);
+  background: var(--phy-bg);
+  color: var(--phy-text);
+  font-family: var(--phy-font-sans);
   font-size: 1rem;
   line-height: 1.75;
   text-rendering: optimizeLegibility;
@@ -100,11 +103,11 @@ body {
 }
 
 ::selection {
-  background: var(--ph-accent-soft);
+  background: var(--phy-accent-soft);
 }
 
 :focus-visible {
-  outline: 2px solid var(--ph-accent);
+  outline: 2px solid var(--phy-accent);
   outline-offset: 2px;
 }
 
@@ -128,14 +131,14 @@ video {
 
 /* Header: translucent glass with a hairline, as the one place blur is used. */
 header.header {
-  border-block-end: 1px solid var(--ph-border);
+  border-block-end: 1px solid var(--phy-border);
   -webkit-backdrop-filter: blur(14px) saturate(1.2);
   backdrop-filter: blur(14px) saturate(1.2);
 }
 
 /* Left sidebar: fixed width, collapsible on desktop via <html data-sidebar="collapsed">. */
 nav.sidebar .sidebar-pane {
-  border-inline-end: 1px solid var(--ph-border);
+  border-inline-end: 1px solid var(--phy-border);
   scrollbar-width: thin;
 }
 
@@ -153,12 +156,12 @@ nav.sidebar .sidebar-pane {
 /* -------------------------------------------------------------------------- */
 
 h1 {
-  font-family: var(--ph-font-display);
+  font-family: var(--phy-font-display);
   font-size: clamp(2rem, 5vw, 2.75rem);
   font-weight: 500;
   line-height: 1.15;
   letter-spacing: -0.01em;
-  color: var(--ph-text-strong);
+  color: var(--phy-text-strong);
 }
 
 h2,
@@ -166,16 +169,16 @@ h3,
 h4,
 h5,
 h6 {
-  font-family: var(--ph-font-sans);
+  font-family: var(--phy-font-sans);
   font-weight: 600;
   line-height: 1.3;
   letter-spacing: -0.005em;
-  color: var(--ph-text-strong);
+  color: var(--phy-text-strong);
 }
 
 h2 {
   font-size: clamp(1.4rem, 3vw, 1.65rem);
-  border-bottom: 1px solid var(--ph-border);
+  border-bottom: 1px solid var(--phy-border);
   padding-bottom: 0.5rem;
 }
 h3 {
@@ -188,7 +191,7 @@ h4 {
 code,
 kbd,
 samp {
-  font-family: var(--ph-font-mono);
+  font-family: var(--phy-font-mono);
 }
 
 /* -------------------------------------------------------------------------- */
@@ -204,13 +207,58 @@ samp {
   text-wrap: pretty;
 }
 
-/* Quotes */
+h1,
+.sl-markdown-content :is(h2, h3, h4) {
+  text-wrap: balance;
+}
+.sl-markdown-content p {
+  text-wrap: pretty;
+}
+
+/* A slightly larger opening paragraph gives each page an editorial start. */
+.sl-markdown-content > p:first-child {
+  font-size: 1.125rem;
+  color: var(--phy-text-strong);
+}
+
+/* Aligned digits in tables. */
+.sl-markdown-content table {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Quiet links that strengthen on hover. */
+.sl-markdown-content a:not(.sl-anchor-link) {
+  text-decoration-line: none;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.22em;
+  text-decoration-color: color-mix(in srgb, currentColor 35%, transparent);
+  transition: text-decoration-color 0.15s ease;
+}
+.sl-markdown-content a:not(.sl-anchor-link):hover {
+  text-decoration-color: currentColor;
+}
+
+/* Blockquotes become epigraphs. */
 .sl-markdown-content blockquote {
-  margin-inline: 0;
-  padding: 0.25rem 0 0.25rem 1.25rem;
-  border-inline-start: 2px solid var(--ph-border);
-  color: var(--ph-muted);
-  font-style: italic;
+  position: relative;
+  margin-block: 2rem;
+  padding: 0 0 0 1.75rem;
+  border: 0;
+  font-family: var(--phy-font-display);
+  font-size: 1.15rem;
+  font-style: normal;
+  line-height: 1.6;
+  color: var(--phy-text);
+}
+.sl-markdown-content blockquote::before {
+  content: '“';
+  position: absolute;
+  inset-block-start: -0.5rem;
+  inset-inline-start: 0;
+  font-size: 3rem;
+  line-height: 1;
+  color: var(--phy-accent-text);
+  opacity: 0.5;
 }
 
 /* Tables: scroll horizontally instead of breaking the layout. */
@@ -223,11 +271,11 @@ samp {
 }
 .sl-markdown-content :is(th, td) {
   padding: 0.55rem 0.9rem;
-  border: 1px solid var(--ph-border);
+  border: 1px solid var(--phy-border);
 }
 .sl-markdown-content th {
-  background: var(--ph-elevated);
-  color: var(--ph-text-strong);
+  background: var(--phy-elevated);
+  color: var(--phy-text-strong);
   font-weight: 600;
   text-align: start;
 }
@@ -278,8 +326,8 @@ mjx-container[display='true'] {
 .sl-markdown-content section[data-footnotes] {
   margin-block-start: 3rem;
   padding-block-start: 1rem;
-  border-block-start: 1px solid var(--ph-border);
-  color: var(--ph-muted);
+  border-block-start: 1px solid var(--phy-border);
+  color: var(--phy-muted);
   font-size: 0.9rem;
 }
 .sl-markdown-content section[data-footnotes] h2 {
@@ -293,4 +341,78 @@ mjx-container[display='true'] {
 }
 .sl-markdown-content sup a {
   text-decoration: none;
+}
+
+/* Smooth Page Transitions */
+@view-transition {
+  navigation: auto;
+}
+
+header.header {
+  view-transition-name: phy-header;
+}
+
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 0.18s;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation: none !important;
+  }
+}
+
+/* Reading progress: scroll-linked, so it only shows in browsers that support it. */
+@supports (animation-timeline: scroll()) {
+  body:has(.sl-markdown-content)::before {
+    content: '';
+    position: fixed;
+    inset: 0 0 auto 0;
+    z-index: calc(var(--sl-z-index-navbar) + 1);
+    height: 2px;
+    background: var(--phy-accent);
+    transform-origin: 0 50%;
+    transform: scaleX(0);
+    animation: phy-progress linear both;
+    animation-timeline: scroll(root);
+  }
+  @keyframes phy-progress {
+    to {
+      transform: scaleX(1);
+    }
+  }
+}
+
+@media print {
+  body::before {
+    display: none !important;
+  }
+}
+
+html {
+  scrollbar-width: auto;
+  scrollbar-color: var(--phy-border) transparent;
+}
+
+/* Replaces any existing ::selection rule. */
+::selection {
+  background: color-mix(in srgb, var(--phy-accent) 28%, transparent);
+}
+
+/* A brief highlight on the heading you jumped to. */
+.sl-markdown-content :is(h2, h3, h4):target {
+  animation: phy-target 1.8s ease-out;
+}
+@keyframes phy-target {
+  from {
+    background: var(--phy-accent-soft);
+    box-shadow: 0 0 0 0.4rem var(--phy-accent-soft);
+  }
+  to {
+    background: transparent;
+    box-shadow: 0 0 0 0.4rem transparent;
+  }
 }

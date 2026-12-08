@@ -45,18 +45,18 @@ const { prev, next } = await getAdjacentPages(Astro.url.pathname);
     flex-direction: column;
     gap: 0.15rem;
     padding: 0.9rem 1.1rem;
-    border: 1px solid var(--ph-border);
+    border: 1px solid var(--phy-border);
     border-radius: 0.6rem;
-    color: var(--ph-text);
+    color: var(--phy-text);
     text-decoration: none;
     transition: border-color 0.15s ease, background-color 0.15s ease;
   }
   a:hover {
-    border-color: var(--ph-accent);
-    background: var(--ph-hover);
+    border-color: var(--phy-accent);
+    background: var(--phy-hover);
   }
   a:focus-visible {
-    outline: 2px solid var(--ph-accent);
+    outline: 2px solid var(--phy-accent);
     outline-offset: 2px;
   }
   .next {
@@ -64,13 +64,13 @@ const { prev, next } = await getAdjacentPages(Astro.url.pathname);
     text-align: end;
   }
   .hint {
-    color: var(--ph-muted);
+    color: var(--phy-muted);
     font-size: 0.8rem;
     letter-spacing: 0.02em;
   }
   .name {
     font-weight: 500;
-    color: var(--ph-accent-text);
+    color: var(--phy-accent-text);
     overflow-wrap: anywhere;
   }
   @media print {

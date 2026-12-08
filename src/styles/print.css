@@ -13,15 +13,15 @@
   :root,
   :root[data-theme] {
     color-scheme: light;
-    --ph-bg: #fff;
-    --ph-elevated: #fff;
-    --ph-text: #111;
-    --ph-text-strong: #000;
-    --ph-muted: #444;
-    --ph-border: #999;
-    --ph-accent: #000;
-    --ph-accent-text: #000;
-    --ph-accent-soft: transparent;
+    --phy-bg: #fff;
+    --phy-elevated: #fff;
+    --phy-text: #111;
+    --phy-text-strong: #000;
+    --phy-muted: #444;
+    --phy-border: #999;
+    --phy-accent: #000;
+    --phy-accent-text: #000;
+    --phy-accent-soft: transparent;
     --sl-nav-height: 0px;
     --sl-content-inline-start: 0px;
     --sl-content-width: 100%;

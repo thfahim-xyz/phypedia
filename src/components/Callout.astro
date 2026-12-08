@@ -22,7 +22,7 @@ const heading = title ?? type[0].toUpperCase() + type.slice(1);
 
 <style>
   .callout {
-    --tone: var(--ph-accent);
+    --tone: var(--phy-accent);
     margin-block: 1.5rem;
     padding: 0.9rem 1.1rem;
     border-inline-start: 3px solid var(--tone);
@@ -40,12 +40,12 @@ const heading = title ?? type[0].toUpperCase() + type.slice(1);
     --tone: #dc2626;
   }
   [data-type='remark'] {
-    --tone: var(--ph-muted);
+    --tone: var(--phy-muted);
   }
   [data-type='definition'],
   [data-type='theorem'] {
-    --tone: var(--ph-accent);
-    background: var(--ph-accent-soft);
+    --tone: var(--phy-accent);
+    background: var(--phy-accent-soft);
   }
   .title {
     margin: 0 0 0.35rem;

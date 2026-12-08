@@ -136,7 +136,7 @@ Use the corresponding component's actual filename and export when importing othe
 
 ## Customization
 
-- **Colors and typography:** Edit the `--ph-*` design tokens in `src/styles/global.css`.
+- **Colors and typography:** Edit the `--phy-*` design tokens in `src/styles/global.css`.
 - **Site metadata and domains:** Edit `src/lib/config.ts`.
 - **Fonts:** Configure font loading in `astro.config.mjs`.
 - **Favicon:** Replace `public/favicon.svg`.

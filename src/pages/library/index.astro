@@ -96,25 +96,25 @@ const host = (url: string) => new URL(url).hostname.replace(/^www\./, '');
     font-family: 'Playfair Display', Georgia, serif;
     font-size: clamp(2.25rem, 6vw, 3.25rem);
     font-weight: 500;
-    color: var(--ph-text-strong);
+    color: var(--phy-text-strong);
   }
   .intro {
     margin: 0.5rem 0 1.5rem;
-    color: var(--ph-muted);
+    color: var(--phy-muted);
   }
   .filter input {
     box-sizing: border-box;
     width: min(100%, 24rem);
     min-height: 2.75rem;
     padding: 0.5rem 0.9rem;
-    border: 1px solid var(--ph-border);
+    border: 1px solid var(--phy-border);
     border-radius: 0.6rem;
-    background: var(--ph-elevated);
-    color: var(--ph-text);
+    background: var(--phy-elevated);
+    color: var(--phy-text);
     font: inherit;
   }
   .filter input:focus-visible {
-    outline: 2px solid var(--ph-accent);
+    outline: 2px solid var(--phy-accent);
     outline-offset: 1px;
   }
   .sr-only {
@@ -131,14 +131,14 @@ const host = (url: string) => new URL(url).hostname.replace(/^www\./, '');
   h2 {
     margin: 0;
     padding-block-end: 0.5rem;
-    border-block-end: 1px solid var(--ph-border);
+    border-block-end: 1px solid var(--phy-border);
     font-size: 1.25rem;
     font-weight: 600;
-    color: var(--ph-text-strong);
+    color: var(--phy-text-strong);
   }
   .domain-desc {
     margin: 0.75rem 0 0;
-    color: var(--ph-muted);
+    color: var(--phy-muted);
     font-size: 0.95rem;
   }
   .books {
@@ -155,9 +155,9 @@ const host = (url: string) => new URL(url).hostname.replace(/^www\./, '');
     flex-direction: column;
     gap: 0.35rem;
     padding: 1.1rem 1.25rem;
-    border: 1px solid var(--ph-border);
+    border: 1px solid var(--phy-border);
     border-radius: 0.75rem;
-    background: var(--ph-elevated);
+    background: var(--phy-elevated);
     transition: border-color 0.15s ease, box-shadow 0.15s ease;
   }
   /* display:flex above would override the filter's `hidden` attribute, so restore it. */
@@ -165,14 +165,14 @@ const host = (url: string) => new URL(url).hostname.replace(/^www\./, '');
     display: none;
   }
   .books li:has(a):hover {
-    border-color: var(--ph-accent);
+    border-color: var(--phy-accent);
     box-shadow: 0 6px 20px -12px rgb(37 99 235 / 0.5);
   }
   .name {
     margin: 0;
     font-size: 1.1rem;
     font-weight: 600;
-    color: var(--ph-text-strong);
+    color: var(--phy-text-strong);
   }
   .name a {
     color: inherit;
@@ -189,13 +189,13 @@ const host = (url: string) => new URL(url).hostname.replace(/^www\./, '');
     outline: none;
   }
   .name a:focus-visible::after {
-    outline: 2px solid var(--ph-accent);
+    outline: 2px solid var(--phy-accent);
     outline-offset: 2px;
   }
   .desc,
   .meta {
     margin: 0;
-    color: var(--ph-muted);
+    color: var(--phy-muted);
     font-size: 0.875rem;
   }
   .meta {
@@ -205,33 +205,33 @@ const host = (url: string) => new URL(url).hostname.replace(/^www\./, '');
   .empty,
   .no-results {
     margin-block-start: 1rem;
-    color: var(--ph-muted);
+    color: var(--phy-muted);
   }
 
   /* Resources: a separate section from the domain list above */
   .resources {
     margin-block-start: clamp(4rem, 10vw, 6.5rem);
     padding-block-start: clamp(2rem, 5vw, 3rem);
-    border-block-start: 1px solid var(--ph-border);
+    border-block-start: 1px solid var(--phy-border);
   }
   .resources-head h2 {
     margin: 0;
     padding: 0;
     border: 0;
-    font-family: var(--ph-font-display);
+    font-family: var(--phy-font-display);
     font-size: clamp(1.75rem, 4vw, 2.25rem);
     font-weight: 500;
   }
   .resources-head p {
     margin: 0.5rem 0 0;
-    color: var(--ph-muted);
+    color: var(--phy-muted);
   }
   .category {
     margin-block-start: 2.25rem;
   }
   .category h3 {
     margin: 0;
-    color: var(--ph-muted);
+    color: var(--phy-muted);
     font-size: 0.8rem;
     font-weight: 600;
     letter-spacing: 0.08em;
@@ -239,7 +239,7 @@ const host = (url: string) => new URL(url).hostname.replace(/^www\./, '');
   }
   .category-desc {
     margin: 0.4rem 0 0;
-    color: var(--ph-muted);
+    color: var(--phy-muted);
     font-size: 0.9rem;
   }
 
@@ -260,41 +260,41 @@ const host = (url: string) => new URL(url).hostname.replace(/^www\./, '');
     box-sizing: border-box;
     height: 100%;
     padding: 1rem 2.5rem 1rem 1.1rem;
-    border: 1px solid var(--ph-border);
+    border: 1px solid var(--phy-border);
     border-radius: 0.75rem;
-    background: var(--ph-elevated);
-    color: var(--ph-text);
+    background: var(--phy-elevated);
+    color: var(--phy-text);
     text-decoration: none;
     transition: border-color 0.15s ease, transform 0.15s ease;
   }
   .card:hover {
-    border-color: var(--ph-accent);
+    border-color: var(--phy-accent);
     transform: translateY(-2px);
   }
   .host {
-    color: var(--ph-muted);
-    font-family: var(--ph-font-mono);
+    color: var(--phy-muted);
+    font-family: var(--phy-font-mono);
     font-size: 0.72rem;
   }
   .card-title {
-    color: var(--ph-text-strong);
+    color: var(--phy-text-strong);
     font-weight: 600;
     line-height: 1.35;
   }
   .card-by,
   .card-note {
-    color: var(--ph-muted);
+    color: var(--phy-muted);
     font-size: 0.85rem;
   }
   .arrow {
     position: absolute;
     inset-block-start: 0.9rem;
     inset-inline-end: 1rem;
-    color: var(--ph-muted);
+    color: var(--phy-muted);
     transition: color 0.15s ease, transform 0.15s ease;
   }
   .card:hover .arrow {
-    color: var(--ph-accent-text);
+    color: var(--phy-accent-text);
     transform: translate(2px, -2px);
   }
 </style>

@@ -39,11 +39,11 @@ const nodes = given ?? (await getNode(Astro.url.pathname))?.children ?? [];
   .contents {
     margin-block-start: 2.5rem;
     padding-block-start: 1.25rem;
-    /* border-block-start: 1px solid var(--ph-border); */
+    /* border-block-start: 1px solid var(--phy-border); */
   }
   h2 {
     margin: 0 0 0.75rem;
-    color: var(--ph-muted);
+    color: var(--phy-muted);
     font-size: 0.8rem;
     font-weight: 600;
     letter-spacing: 0.08em;
@@ -58,24 +58,24 @@ const nodes = given ?? (await getNode(Astro.url.pathname))?.children ?? [];
   ol ol {
     margin-inline-start: 0.5rem;
     padding-inline-start: 1rem;
-    border-inline-start: 1px solid var(--ph-border);
+    border-inline-start: 1px solid var(--phy-border);
   }
   a {
     display: block;
     padding-block: 0.3rem;
-    color: var(--ph-text);
+    color: var(--phy-text);
     text-decoration: none;
   }
   a:hover {
-    color: var(--ph-accent-text);
+    color: var(--phy-accent-text);
   }
   /* Top level (chapters or books) slightly stronger than their sections. */
   .contents > ol > li > a {
     font-weight: 500;
-    color: var(--ph-text-strong);
+    color: var(--phy-text-strong);
     padding-block-start: 0.5rem;
   }
   .contents > ol > li > a:hover {
-    color: var(--ph-accent-text);
+    color: var(--phy-accent-text);
   }
 </style>

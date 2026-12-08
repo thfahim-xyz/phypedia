@@ -83,7 +83,7 @@ const is404 = /\/404\/?$/.test(Astro.url.pathname);
     font-size: 1.4rem;
     font-weight: 600;
     letter-spacing: 0.01em;
-    color: var(--ph-text-strong);
+    color: var(--phy-text-strong);
     text-decoration: none;
   }
   .collapse {
@@ -95,18 +95,18 @@ const is404 = /\/404\/?$/.test(Astro.url.pathname);
     border: 0;
     border-radius: 0.5rem;
     background: transparent;
-    color: var(--ph-muted);
+    color: var(--phy-muted);
     cursor: pointer;
     transition: color 0.15s ease, background-color 0.15s ease;
   }
   .collapse:hover {
-    color: var(--ph-text);
-    background: var(--ph-hover);
+    color: var(--phy-text);
+    background: var(--phy-hover);
   }
   .collapse:focus-visible,
   .title:focus-visible,
   .links a:focus-visible {
-    outline: 2px solid var(--ph-accent);
+    outline: 2px solid var(--phy-accent);
     outline-offset: 2px;
   }
   .links {
@@ -116,15 +116,15 @@ const is404 = /\/404\/?$/.test(Astro.url.pathname);
   .links a {
     padding: 0.5rem 0.75rem;
     border-radius: 0.5rem;
-    color: var(--ph-muted);
+    color: var(--phy-muted);
     font-size: 0.95rem;
     font-weight: 500;
     text-decoration: none;
     transition: color 0.15s ease, background-color 0.15s ease;
   }
   .links a:hover {
-    color: var(--ph-text);
-    background: var(--ph-hover);
+    color: var(--phy-text);
+    background: var(--phy-hover);
   }
 
   @media (min-width: 50rem) {
@@ -173,4 +173,27 @@ const is404 = /\/404\/?$/.test(Astro.url.pathname);
   // Keep aria-expanded truthful when the preference was restored before paint.
   const toggle = document.querySelector('[data-sidebar-toggle]');
   toggle?.setAttribute('aria-expanded', String(document.documentElement.dataset.sidebar !== 'collapsed'));
+
+  // Reader shortcuts; ignored while typing in a field or when a modifier key is held.
+  document.addEventListener('keydown', (event) => {
+    if (event.metaKey || event.ctrlKey || event.altKey) return;
+    if ((event.target as HTMLElement).closest('input, textarea, select, [contenteditable]')) return;
+  
+    switch (event.key) {
+      case '[':
+        document.querySelector<HTMLButtonElement>('[data-sidebar-toggle]')?.click();
+        break;
+      case 't': {
+        const toc = document.querySelector<HTMLDetailsElement>('details.toc');
+        if (toc) toc.open = !toc.open;
+        break;
+      }
+      case 'n':
+        document.querySelector<HTMLAnchorElement>('a[rel="next"]')?.click();
+        break;
+      case 'p':
+        document.querySelector<HTMLAnchorElement>('a[rel="prev"]')?.click();
+        break;
+    }
+  });
 </script>
