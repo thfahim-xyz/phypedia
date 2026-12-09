@@ -7,6 +7,12 @@
   @page {
     size: A4;
     margin: 2.2cm 2cm 2.4cm;
+    /* Page numbers are printed in the bottom-right corner of every page. Comment this out to hide them. */
+    /* @bottom-center {
+      content: counter(page);
+      font: 9pt Arial, 'Times New Roman', serif;
+      color: #444;
+    } */
   }
 
   /* Force a paper palette whatever the on-screen theme is. */
@@ -74,7 +80,9 @@
   /* Typography */
   h1 {
     margin-block: 0 0.6em;
-    font-size: 24pt;
+    font-size: 27pt;
+    margin-bottom: 0.6em;
+    padding-bottom: 1rem;
   }
   h2,
   h3,
@@ -88,27 +96,75 @@
   h3 {
     font-size: 13pt;
   }
+
+  /* ---- Page breaking ---- */
+
+  /* Headings sit inside Starlight's wrapper div, so the wrapper is what must stay with the next block. */
+  .sl-heading-wrapper,
   h1,
   h2,
   h3,
   h4,
   h5 {
-    break-after: avoid;
+    break-after: avoid-page;
+    break-inside: avoid;
   }
+
   p,
-  li {
+  li,
+  dd {
     orphans: 3;
     widows: 3;
   }
 
-  /* Page breaks */
+  /* Keep self-contained blocks whole. Taller-than-a-page blocks still split rather than overflow. */
   figure,
+  img,
   pre,
-  table,
   blockquote,
   .callout,
-  mjx-container[display='true'] {
+  .expressive-code,
+  phypedia-mermaid,
+  mjx-container[display='true'],
+  section[data-footnotes],
+  li {
     break-inside: avoid;
+  }
+  figcaption {
+    break-before: avoid;
+  }
+
+  /* A sentence that introduces a display equation stays on the same page as it. */
+  p:has(+ mjx-container[display='true']) {
+    break-after: avoid;
+  }
+
+  /* Tables may span pages, but rows never split and the header row repeats. */
+  table {
+    break-inside: auto;
+  }
+  tr {
+    break-inside: avoid;
+  }
+  thead {
+    display: table-header-group;
+  }
+  tfoot {
+    display: table-footer-group;
+  }
+
+  /* Toggles often hold long proofs: let them flow across pages. */
+  .toggle {
+    break-inside: auto;
+  }
+  summary {
+    break-after: avoid;
+  }
+
+  /* Screen-only helpers. */
+  .backlinks,
+  .dock {
+    display: none !important;
   }
 
   /* Links print as text; external addresses stay visible as references. */

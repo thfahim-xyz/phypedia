@@ -10,27 +10,113 @@ import Toggle from '@components/Toggle.astro';
 
 ## System of Particles
 
-## Conservation of Momentum
+A **system of particles** is a collection of two or more particles considered collectively as a single physical system. The particles may interact with one another through internal forces, while external forces act on the system from its surroundings.
 
-### Conservation of Linear Momentum
-
-Total linear momentum of an isolated system is conserved.
+The total mass, position, momentum, and kinetic energy of a system of $N$ particles are given by
 
 $$
-    \boxed{\sum \mathbf p = \text{constant}} \qquad \text{(For an isolated system)}
+M = \sum_{i=1}^{N} m_i
 $$
 
-This law emerges from the translational symmetry of the system.
-
-### Conservation of Angular Momentum
-
-Total angular momentum of an isolated system is conserved.
-
 $$
-    \boxed{\sum \mathbf L = \text{constant}} \qquad \text{(For an isolated system)}
+\mathbf R = \frac{1}{M}\sum_{i=1}^{N}m_i\mathbf r_i
 $$
 
-This law emerges from the rotational symmetry of the system.
+$$
+\mathbf P = \sum_{i=1}^{N}m_i\mathbf v_i
+$$
+
+$$
+K = \sum_{i=1}^{N}\frac{1}{2}m_i v_i^2
+$$
+
+where $m_i$, $\mathbf r_i$, and $\mathbf v_i$ denote the mass, position, and velocity of the $i$-th particle, respectively.
+
+According to Newton's third law, internal forces occur in equal and opposite pairs. Consequently, their vector sum vanishes, and the net force on the system is determined entirely by external forces.
+
+$$
+\boxed{\mathbf F_{\mathrm{ext}} = \frac{d\mathbf P}{dt}}
+$$
+
+Thus, in the absence of external forces, the total linear momentum of an isolated system remains constant.
+
+## Center of Mass
+
+The **center of mass (COM)** is the position representing the mean location of the mass distribution of a system. It behaves as though the entire mass of the system were concentrated at that point for describing its translational motion.
+
+For a system of $N$ discrete particles, the position vector of the center of mass is
+
+$$
+\boxed{\mathbf R = \frac{\sum_{i=1}^{N}m_i\mathbf r_i}{\sum_{i=1}^{N}m_i}}
+$$
+
+For a continuous mass distribution,
+
+$$
+\mathbf R = \frac{1}{M}\int \mathbf r\,dm
+$$
+
+The velocity and acceleration of the center of mass are obtained by differentiating its position with respect to time.
+
+$$
+\mathbf V = \frac{d\mathbf R}{dt}
+= \frac{\mathbf P}{M}
+$$
+
+$$
+\mathbf A = \frac{d\mathbf V}{dt}
+= \frac{\mathbf F_{\mathrm{ext}}}{M}
+$$
+
+Therefore,
+
+$$
+\boxed{\mathbf F_{\mathrm{ext}} = M\mathbf A}
+$$
+
+The center of mass consequently obeys Newton's second law as though it were a single particle of mass $M$ acted upon by the net external force.
+
+In the absence of external forces, the center of mass moves with constant velocity, regardless of the internal interactions between the particles.
+
+## Reduced Mass
+
+**Reduced mass** is an effective mass used to simplify the description of the relative motion of a two-body system into an equivalent one-body problem.
+
+For two particles of masses $m_1$ and $m_2$, the reduced mass is defined as
+
+$$
+\boxed{\mu = \frac{m_1m_2}{m_1+m_2}}
+$$
+
+Consider two particles with position vectors $\mathbf r_1$ and $\mathbf r_2$. Their relative position is
+
+$$
+\mathbf r = \mathbf r_1-\mathbf r_2
+$$
+
+The relative motion can be described using the reduced mass, such that the equation of motion becomes
+
+$$
+\boxed{\mu\ddot{\mathbf r} = \mathbf F}
+$$
+
+where $\mathbf F$ is the mutual force acting between the particles.
+
+The total kinetic energy of the two-body system can be expressed as
+
+$$
+\boxed{K = \frac{1}{2}MV^2+\frac{1}{2}\mu v_{\mathrm{rel}}^2}
+$$
+
+where $M=m_1+m_2$, $V$ is the velocity of the center of mass, and $v_{\mathrm{rel}}=|\mathbf v_1-\mathbf v_2|$ is the relative speed.
+
+Thus, the kinetic energy separates into the translational kinetic energy of the center of mass and the kinetic energy associated with relative motion.
+
+For $m_1\gg m_2$, the reduced mass approaches the smaller mass:
+
+$$
+\mu \approx m_2
+$$
 
 ## Collisions
 
@@ -56,6 +142,8 @@ $$
     \boxed{\sum \Delta K \neq 0} \implies \sum K_i \neq \sum K_f
 $$
 
+**Clarification:** Perfectly elastic collisions are idealizations, but real collisions can approximate elastic behavior. The second law of thermodynamics does not prohibit elastic collisions; it constrains the overall evolution of isolated systems. Also, an inelastic collision does not necessarily bring the bodies to rest. In general, some kinetic energy is transformed into other forms of energy, such as thermal energy, sound, and deformation. Only a perfectly inelastic collision requires the bodies to move together after impact.
+
 ### Collisions in One Dimension
 
 If two masses $m_1$ and $m_2$ are moving along a straight line with initial velocities $u_1$ and $u_2$, respectively, then after a **perfectly elastic collision** with each other, their respective final velocities are
@@ -66,6 +154,12 @@ $$
 
 $$
     \boxed{v_2 = \frac{2 m_1 u_1 + (m_2 - m_1) u_2}{m_1 + m_2}}
+$$
+
+For a **perfectly inelastic collision**, the two masses stick together after the collision, and their final velocity is
+
+$$
+    v = v_1 = v_2 = \frac{m_1 u_1 + m_2 u_2}{m_1 + m_2}
 $$
 
 <Toggle title="Derivation">
@@ -88,7 +182,7 @@ Therefore, by conservation of momentum
 
 $$
 \begin{aligned}
-    p_i = p_f & \implies m_1 u_1 + m_2 u_2 = m_1 v_1 + m_2 v_2 \\[0.4em]
+    p_i = p_f & \implies m_1 u_1 + m_2 u_2 = m_1 v_1 + m_2 v_2 \$$0.4em]
                 & \implies m_1 (u_1 - v_1) = m_2 (v_2 - u_2)
 \end{aligned}
 $$
@@ -97,9 +191,9 @@ For an elastic collision, the total kinetic energy is conserved.
 
 $$
 \begin{aligned}
-    K_i = K_f & \implies \frac{1}{2} m_1 u_1^2 + \frac{1}{2} m_2 u_2^2 = \frac{1}{2} m_1 v_1^2 + \frac{1}{2} m_2 v_2^2 \\[0.4em]
-                & \implies m_1 u_1^2 + m_2 u_2^2 = m_1 v_1^2 + m_2 v_2^2 \\[0.4em]
-                & \implies m_1 (u_1^2 - v_1^2) = m_2 (v_2^2 - u_2^2) \\[0.4em]
+    K_i = K_f & \implies \frac{1}{2} m_1 u_1^2 + \frac{1}{2} m_2 u_2^2 = \frac{1}{2} m_1 v_1^2 + \frac{1}{2} m_2 v_2^2 \$$0.4em]
+                & \implies m_1 u_1^2 + m_2 u_2^2 = m_1 v_1^2 + m_2 v_2^2 \$$0.4em]
+                & \implies m_1 (u_1^2 - v_1^2) = m_2 (v_2^2 - u_2^2) \$$0.4em]
                 & \implies m_1 (u_1 - v_1)(u_1 + v_1) = m_2 (v_2 - u_2)(v_2 + u_2)
 \end{aligned}
 $$
@@ -114,7 +208,7 @@ we can cancel the common factors:
 
 $$
 \begin{aligned}
-    & u_1 + v_1 = v_2 + u_2 \\[0.4em]
+    & u_1 + v_1 = v_2 + u_2 \$$0.4em]
     \implies & u_1 - u_2 = v_2 - v_1
 \end{aligned}
 $$
@@ -135,9 +229,9 @@ Substitute this into momentum conservation equation:
 
 $$
 \begin{aligned}
-    & m_1 u_1 + m_2 u_2 = m_1 v_1 + m_2 (u_1 - u_2 + v_1) \\[0.4em]
-    \implies & m_1 u_1 + m_2 u_2 = m_1 v_1 + m_2 u_1 - m_2 u_2 + m_2 v_1 \\[0.4em]
-    \implies & (m_1 + m_2) v_1 = (m_1 - m_2) u_1 + 2 m_2 u_2 \\[0.4em]
+    & m_1 u_1 + m_2 u_2 = m_1 v_1 + m_2 (u_1 - u_2 + v_1) \$$0.4em]
+    \implies & m_1 u_1 + m_2 u_2 = m_1 v_1 + m_2 u_1 - m_2 u_2 + m_2 v_1 \$$0.4em]
+    \implies & (m_1 + m_2) v_1 = (m_1 - m_2) u_1 + 2 m_2 u_2 \$$0.4em]
     \implies & \boxed{v_1 = \frac{(m_1 - m_2) u_1 + 2 m_2 u_2}{m_1 + m_2}}
 \end{aligned}
 $$
@@ -149,18 +243,6 @@ $$
 $$
 
 </Toggle>
-
-#### Special Cases
-
-If the second particle is initially at rest, $u_2=0$:
-
-$$
-    \boxed{v_1=\frac{m_1-m_2}{m_1+m_2}u_1}
-$$
-
-$$
-    \boxed{v_2=\frac{2m_1}{m_1+m_2}u_1}
-$$
 
 ### Coefficient of Restitution
 
@@ -186,7 +268,7 @@ $$
     \boxed{v_2 = \frac{(1 + e) m_1 u_1 + (m_2 - e \, m_1) u_2}{m_1 + m_2}}
 $$
 
-$e$ essentially tells us how much of the relative speed survives the collision.
+$e$ essentially tells us how much of the relative speed survives the collision. For a perfectly elastic collision, $e=1$; for a perfectly inelastic collision, $e=0$.
 
 <Toggle title="Derivation">
 
@@ -194,7 +276,7 @@ By momentum conservation, we have
 
 $$
 \begin{aligned}
-    & m_1 u_1 + m_2 u_2 = m_1 v_1 + m_2 v_2 \\[0.4em]
+    & m_1 u_1 + m_2 u_2 = m_1 v_1 + m_2 v_2 \$$0.4em]
     \implies & m_1 (u_1 - v_1) = m_2 (v_2 - u_2)
 \end{aligned}
 $$
@@ -203,8 +285,8 @@ The coefficient of restitution for our two particles as
 
 $$
 \begin{aligned}
-    & e = \frac{v_2 - v_1}{u_1 - u_2} \\[0.4em]
-    \implies & v_2 - v_1 = e (u_1 - u_2) \\[0.4em]
+    & e = \frac{v_2 - v_1}{u_1 - u_2} \$$0.4em]
+    \implies & v_2 - v_1 = e (u_1 - u_2) \$$0.4em]
     \implies & v_2 = v_1 + e (u_1 - u_2)
 \end{aligned}
 $$
@@ -213,10 +295,10 @@ Substituting this into the momentum equation, we get
 
 $$
 \begin{aligned}
-    & m_1 u_1 + m_2 u_2 = m_1 v_1 + m_2 [v_1 + e (u_1 - u_2)] \\[0.4em]
-    \implies & m_1 u_1 + m_2 u_2 = (m_1 + m_2) v_1 + m_2 e (u_1 - u_2) \\[0.4em]
-    \implies & (m_1 + m_2) v_1 = m_1 u_1 + m_2 u_2 - m_2 e (u_1 - u_2) \\[0.4em]
-    \implies & (m_1 + m_2) v_1 = m_1 u_1 + m_2 u_2 - m_2 e u_1 + m_2 e u_2 \\[0.4em]
+    & m_1 u_1 + m_2 u_2 = m_1 v_1 + m_2 [v_1 + e (u_1 - u_2)] \$$0.4em]
+    \implies & m_1 u_1 + m_2 u_2 = (m_1 + m_2) v_1 + m_2 e (u_1 - u_2) \$$0.4em]
+    \implies & (m_1 + m_2) v_1 = m_1 u_1 + m_2 u_2 - m_2 e (u_1 - u_2) \$$0.4em]
+    \implies & (m_1 + m_2) v_1 = m_1 u_1 + m_2 u_2 - m_2 e u_1 + m_2 e u_2 \$$0.4em]
     \implies & \boxed{v_1 = \frac{(m_1 - e \, m_2) u_1 + (1 + e) m_2 u_2}{m_1 + m_2}}
 \end{aligned}
 $$
@@ -229,26 +311,117 @@ $$
 
 </Toggle>
 
-#### Special cases
-
-**Perfectly elastic collision $(e = 1)$:**
-
-$$
-    v_1 = \frac{(m_1 - m_2) u_1 + 2 m_2 u_2}{m_1 + m_2}
-$$
-
-$$
-    v_2 = \frac{2 m_1 u_1 + (m_2 - m_1) u_2}{m_1 + m_2}
-$$
-
-**Perfectly inelastic collision $(e = 0)$:**
-
-$$
-    v = v_1 = v_2 = \frac{m_1 u_1 + m_2 u_2}{m_1 + m_2}
-$$
-
 ### Collisions in Two Dimensions
 
-## Center of Mass
+In a two-dimensional collision, the particles move in a plane, and their velocities may change both magnitude and direction as a result of the interaction.
 
-## Reduced Mass
+Unlike one-dimensional collisions, the conservation of momentum must be considered independently along two perpendicular axes.
+
+For two particles with initial velocities $\mathbf u_1$ and $\mathbf u_2$, and final velocities $\mathbf v_1$ and $\mathbf v_2$, conservation of linear momentum gives
+
+$$
+\boxed{m_1\mathbf u_1+m_2\mathbf u_2
+=m_1\mathbf v_1+m_2\mathbf v_2}
+$$
+
+Resolving along the $x$ and $y$ axes,
+
+$$
+m_1u_{1x}+m_2u_{2x}
+=m_1v_{1x}+m_2v_{2x}
+$$
+
+$$
+m_1u_{1y}+m_2u_{2y}
+=m_1v_{1y}+m_2v_{2y}
+$$
+
+For an elastic collision, kinetic energy is also conserved:
+
+$$
+\boxed{
+\frac12m_1u_1^2+\frac12m_2u_2^2
+=
+\frac12m_1v_1^2+\frac12m_2v_2^2
+}
+$$
+
+These conservation equations determine the final velocities when supplemented by the appropriate geometric or collision constraints.
+
+#### One Particle Initially at Rest
+
+Consider a particle of mass $m_1$ moving with initial velocity $\mathbf u_1$, while another particle of mass $m_2$ is initially at rest.
+
+After collision, let their respective speeds be $v_1$ and $v_2$, with the particles moving at angles $\theta_1$ and $\theta_2$ relative to the initial direction of motion.
+
+For conservation of momentum along the initial direction,
+
+$$
+m_1u_1=m_1v_1\cos\theta_1+m_2v_2\cos\theta_2
+$$
+
+Along the perpendicular direction,
+
+$$
+0=m_1v_1\sin\theta_1-m_2v_2\sin\theta_2
+$$
+
+For an elastic collision, conservation of kinetic energy gives
+
+$$
+\frac12m_1u_1^2
+=
+\frac12m_1v_1^2+\frac12m_2v_2^2
+$$
+
+If the two particles have equal masses, $m_1=m_2=m$, the equations simplify to
+
+$$
+u_1^2=v_1^2+v_2^2
+$$
+
+Combining this with the momentum equations,
+
+$$
+\boxed{
+\mathbf v_1\cdot\mathbf v_2=0
+}
+$$
+
+Therefore, when two equal masses undergo an elastic collision and one is initially at rest, their final velocities are perpendicular to each other.
+
+#### Collisions in the Center-of-Mass Frame
+
+The analysis of collisions can often be simplified by considering the center-of-mass frame, in which the center of mass is stationary.
+
+In this frame, the total momentum before and after collision is zero:
+
+$$
+\boxed{
+m_1\mathbf u_1'+m_2\mathbf u_2'=\mathbf 0
+}
+$$
+
+For an elastic collision, both the magnitude of the relative velocity and the total kinetic energy remain unchanged. Consequently, the relative velocity after collision has the same magnitude as before collision, although its direction may change.
+
+$$
+\boxed{
+|\mathbf v_1'-\mathbf v_2'|
+=
+|\mathbf u_1'-\mathbf u_2'|
+}
+$$
+
+Thus, in the center-of-mass frame, an elastic collision changes the direction of relative motion without changing its speed.
+
+The final velocities in the original reference frame can be obtained by adding the center-of-mass velocity:
+
+$$
+\boxed{
+\mathbf v_1=\mathbf V+\mathbf v_1',
+\qquad
+\mathbf v_2=\mathbf V+\mathbf v_2'
+}
+$$
+
+where $\mathbf V$ is the velocity of the center of mass.

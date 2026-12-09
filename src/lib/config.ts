@@ -43,23 +43,23 @@ export interface DomainMeta {
 export const DOMAINS: Record<string, DomainMeta> = {
   'fundamentals': {
     title: 'Fundamentals',
-    description: 'Core principles of physics and the mathematical tools used to describe them.',
+    description: 'A foundation for the study of physics, bringing together the essential concepts, principles, and mathematical tools required to understand and describe the natural world. From physical quantities and measurements to the mathematical language of physical theories, these subjects establish the groundwork for exploring the broader landscape of physics.',
     standalone: false,
   },
   cp: {
     title: 'Classical Physics',
-    description: 'The classical theories of motion, matter, fields, and light.',
+    description: 'The study of physical phenomena through the established theories of classical physics, describing the motion of matter, the behavior of continuous media, electromagnetic interactions, and the properties of light. Its principles provide a comprehensive framework for understanding macroscopic systems and the physical processes governing their behavior.',
   },
   sp: {
     title: 'Statistical Physics',
-    description: 'The macroscopic and microscopic foundations of thermal phenomena and statistical behavior.',
+    description: 'The study of macroscopic physical behavior through the collective properties and statistical description of microscopic constituents. Bringing together thermodynamics and statistical mechanics, this domain explores the relationships between microscopic dynamics, probability, and the emergent properties of matter, including heat, entropy, and thermal equilibrium.',
   },
   rp: {
     title: 'Relativistic Physics',
-    description: 'The structure of space, time, gravity, and their relativistic descriptions.',
+    description: 'The study of space, time, motion, and gravitation beyond the framework of Newtonian physics. Built upon Einstein\'s theories of special and general relativity, this domain explores the structure of spacetime, the relativistic behavior of matter and energy, and the geometric nature of gravity.',
   },
   qp: {
     title: 'Quantum Physics',
-    description: 'The fundamental principles and mathematical framework of quantum phenomena.',
+    description: 'The study of nature at its most fundamental microscopic scales, where classical descriptions give way to the principles of quantum theory. This domain explores the behavior of matter and radiation through quantum states, probability amplitudes, and fundamental interactions, revealing the underlying framework of atomic and subatomic phenomena.',
   },
 };

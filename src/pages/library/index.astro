@@ -19,7 +19,7 @@ const host = (url: string) => new URL(url).hostname.replace(/^www\./, '');
       <p class="intro">“The only thing that you absolutely have to know, is the location of the library.”</p>
       <label class="filter">
         <span class="sr-only">Filter books</span>
-        <input type="search" placeholder="Filter books..." autocomplete="off" data-library-filter />
+        <input type="search" placeholder="Search books..." autocomplete="off" data-library-filter />
       </label>
     </header>
 
@@ -60,7 +60,7 @@ const host = (url: string) => new URL(url).hostname.replace(/^www\./, '');
           {resources.map((group) => (
             <section class="category" data-domain aria-labelledby={`r-$   {group.id}`}>
               <h3 id={`r-${group.id}`}>{group.data.title}</h3>
-              {group.data.description && <p class="category-desc">{group.   data.description}</p>}
+              {group.data.description && <p class="category-desc">{group.data.description}</p>}
               <ul class="cards">
                 {group.data.items.map((item) => (
                   <li data-book data-text={`${item.title} ${item.by ?? ''} $    {group.data.title}`.toLowerCase()}>
@@ -88,6 +88,9 @@ const host = (url: string) => new URL(url).hostname.replace(/^www\./, '');
 </BaseLayout>
 
 <style>
+  p {
+    text-wrap: pretty;
+  }
   .library {
     padding-block: clamp(2rem, 6vw, 4rem);
   }

@@ -178,7 +178,6 @@ h6 {
 
 h2 {
   font-size: clamp(1.4rem, 3vw, 1.65rem);
-  border-bottom: 1px solid var(--phy-border);
   padding-bottom: 0.5rem;
 }
 h3 {
@@ -415,4 +414,76 @@ html {
     background: transparent;
     box-shadow: 0 0 0 0.4rem transparent;
   }
+}
+
+/* Thin rule under h2, as wide as the article column (not the viewport). */
+.sl-markdown-content .sl-heading-wrapper.level-h2,
+.sl-markdown-content :not(.sl-heading-wrapper) > h2 {
+  padding-block-end: 0.4rem;
+  border-block-end: 1px solid var(--phy-border);
+}
+
+/* The auto-generated "Footnotes" heading keeps its own small style. */
+.sl-markdown-content section[data-footnotes] :is(.sl-heading-wrapper, h2) {
+  padding-block-end: 0;
+  border-block-end: 0;
+}
+
+/* Starlight centers the content column only at ≥72rem; do it at every width. */
+.content-panel > .sl-container {
+  margin-inline: auto;
+}
+
+/* Guard against wide children (tables, equations) widening the page and looking like a shift. */
+.main-frame,
+.main-frame main {
+  min-width: 0;
+}
+
+/* =========================================================
+   GLOBAL INTERACTIVE & SELECTION RESET
+   ========================================================= */
+
+/* 1. Remove the square mobile tap flash globally */
+a,
+button,
+input,
+select,
+textarea,
+[role="button"] {
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* 2. Prevent accidental text highlighting on clickable controls */
+button,
+[role="button"] {
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+/* 3. Clean, rounded focus rings that follow any border-radius */
+:focus {
+  outline: none;
+}
+
+:focus-visible {
+  outline: 2px solid #3b82f6;
+  outline-offset: 2px;
+}
+
+/* 4. Subtle tactile press feedback for buttons */
+button,
+[role="button"] {
+  transition: transform 0.15s ease, opacity 0.2s ease, background-color 0.2s ease;
+}
+
+button:active,
+[role="button"]:active {
+  transform: scale(0.96);
+}
+
+/* 5. Aesthetic text selection color across the whole page */
+::selection {
+  background-color: rgba(59, 130, 246, 0.2);
+  color: inherit;
 }

@@ -6,8 +6,8 @@
  * Replaces Starlight's configured sidebar entirely.
  */
 import NavTree from '../NavTree.astro';
-import MobileMenuFooter from './MobileMenuFooter.astro';
 import { getGlobalNav, getReadingContext } from '../../lib/site';
+import ThemeSelect from './ThemeSelect.astro';
 import { withBase } from '../../lib/paths';
 
 const pathname = Astro.url.pathname.endsWith('/') ? Astro.url.pathname : `${Astro.url.pathname}/`;
@@ -26,7 +26,18 @@ const standalone = reading ? reading.domain === reading.book : false;
           </svg>
           Back
         </button>
-        {/* …keep your existing <header class="book">…</header> block here… */}
+        <header class="book">
+          {!standalone && <p class="eyebrow">{reading.domain.title}</p>}
+          <p class="book-title">
+            {reading.book.entry ? (
+              <a href={reading.book.href} aria-current={reading.book.href === pathname ? 'page' : undefined}>
+                {reading.book.title}
+              </a>
+            ) : (
+              reading.book.title
+            )}
+          </p>
+        </header>
         <NavTree items={reading.items} current={pathname} />
       </nav>
     )
@@ -49,7 +60,15 @@ const standalone = reading ? reading.domain === reading.book : false;
     }
     <NavTree items={globalItems} current={pathname} />
   </nav>
-  <div class="mobile-footer"><MobileMenuFooter /></div>
+  <div class="mobile-footer">
+    <div class="drawer-footer">
+      <nav aria-label="Site">
+        <a href={withBase('library')}>Library</a>
+        <a href={withBase('about')}>About</a>
+      </nav>
+      <ThemeSelect />
+    </div>
+  </div>
 </phypedia-nav>
 
 <style>
@@ -60,6 +79,27 @@ const standalone = reading ? reading.domain === reading.book : false;
   @media (min-width: 50rem) {
     .mobile-footer {
       display: none;
+    }
+  }
+  .drawer-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding-block-start: 1rem;
+    border-block-start: 1px solid var(--phy-border);
+
+    nav {
+      display: flex;
+      gap: 1.25rem;
+    }
+    a {
+      color: var(--phy-text);
+      text-decoration: none;
+      font-weight: 500;
+    }
+    a:hover {
+      color: var(--phy-accent-text);
     }
   }
   .back {
@@ -92,15 +132,15 @@ const standalone = reading ? reading.domain === reading.book : false;
   }
   .eyebrow {
     margin: 0 0 0.2rem;
-    color: var(--phy-muted);
+    color: var(--phy-accent-text);
     font-size: 0.75rem;
     letter-spacing: 0.08em;
     text-transform: uppercase;
   }
   .book-title {
     margin: 0;
-    font-family: 'Inter', sans-serif;
-    font-size: 1.3rem;
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: 1.35rem;
     font-weight: 600;
     line-height: 1.25;
     color: var(--phy-text-strong);
@@ -108,9 +148,9 @@ const standalone = reading ? reading.domain === reading.book : false;
   .book-title a {
     color: inherit;
     text-decoration: none;
+    transition: color 0.25s ease
   }
-  .book-title a:hover,
-  .book-title a[aria-current='page'] {
+  .book-title a:hover {
     color: var(--phy-accent-text);
   }
 </style>

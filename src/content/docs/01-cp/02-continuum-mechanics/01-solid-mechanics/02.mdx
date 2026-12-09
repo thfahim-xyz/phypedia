@@ -10,7 +10,7 @@ import Toggle from '@components/Toggle.astro';
 
 ## Elastic Behavior
 
-**Definition:** elasticity is the property of a solid by which deformation caused by applied stress disappears completely upon removal of the stress. The body returns to its natural (stress-free) state with no residual strain and no dissipated energy in the ideal limit.
+Elasticity is the property of a solid by which deformation caused by applied stress disappears completely upon removal of the stress. The body returns to its natural (stress-free) state with no residual strain and no dissipated energy in the ideal limit.
 
 Beyond a material-dependent yield stress $\sigma_Y$, deformation becomes partly irreversible; that regime belongs to Plasticity, not here.
 
@@ -19,10 +19,10 @@ Beyond a material-dependent yield stress $\sigma_Y$, deformation becomes partly 
 **Result:** for small strain, stress is linear in strain. Uniaxially:
 
 $$
-    \boxed{\sigma=E\varepsilon}
+    \boxed{\sigma=Y\varepsilon}
 $$
 
-with $E$ Young's modulus. Generally:
+with $Y$ Young's modulus. Generally:
 
 $$
     \boxed{\sigma_{ij}=C_{ijkl}\,\varepsilon_{kl}}
@@ -30,20 +30,20 @@ $$
 
 where $C_{ijkl}$ is the fourth-rank stiffness tensor and summation over $k,l$ is implied. Stress and strain tensors, moduli, and Poisson's ratio are defined in Stress and Strain and are not redefined here.
 
-For an isotropic solid the 81 components reduce to two independent constants, conventionally $E$ and $\nu$ (or equivalently any pair among $E,G,B,\nu$).
+For an isotropic solid the 81 components reduce to two independent constants, conventionally $Y$ and $\nu$ (or equivalently any pair among $Y,G,B,\nu$).
 
 **Interpretation:** linearity holds for infinitesimal strain about the natural state; $C_{ijkl}$ encodes crystal symmetry, collapsing to isotropy for polycrystals and amorphous solids at macroscopic scales.
 
 ## Elastic Moduli Relations
 
-**Result:** for an isotropic linear solid, Young's modulus $E$, shear modulus $G$, bulk modulus $B$, and Poisson's ratio $\nu$ satisfy:
+**Result:** for an isotropic linear solid, Young's modulus $Y$, shear modulus $G$, bulk modulus $B$, and Poisson's ratio $\nu$ satisfy:
 
 $$
-    \boxed{E=2G(1+\nu)=3B(1-2\nu)}
+    \boxed{Y=2G(1+\nu)=3B(1-2\nu)}
 $$
 
 $$
-    \boxed{G=\frac{E}{2(1+\nu)}},\quad \boxed{B=\frac{E}{3(1-2\nu)}},\quad \boxed{\nu=\frac{3B-2G}{2(3B+G)}}
+    \boxed{G=\frac{Y}{2(1+\nu)}},\quad \boxed{B=\frac{Y}{3(1-2\nu)}},\quad \boxed{\nu=\frac{3B-2G}{2(3B+G)}}
 $$
 
 <Toggle title="Derivation">

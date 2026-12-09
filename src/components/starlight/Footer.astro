@@ -76,4 +76,23 @@ const year = new Date().getFullYear();
       color: #444;
     }
   }
+
+  /* Stack and center on mobile screens */
+  @media (max-width: 50rem) {
+    .site-footer {
+      flex-direction: column;
+      justify-content: center;
+      text-align: center;
+    }
+  }
+
+  .copyright {
+    margin: 0;
+  }
+  .extras {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.75rem;
+  }
 </style>

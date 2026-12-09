@@ -28,44 +28,32 @@ Properties:
 
 Assume a particle is in motion on the $x$-axis with constant acceleration $ a $. The particle started moving from the initial position $ x_0 $ at an initial velocity $ v_0 $.
 
-The position of the particle at time $ t $ is given by
+Horizontal position:
 
 $$
     x = x_0 + v_0 t + \frac{1}{2} a t^2 = x_0 + \frac{1}{2} (v_0 + v)t
 $$
 
-The velocity of the particle at time $ t $ is given by
+Velocity:
 
 $$
-    v = v_0 + at
-$$
-
-The velocity at position $ x $ is given by
-
-$$
-    v^2 = v_0^2 + 2a(x - x_0)
+    v = v_0 + at = \sqrt{v_0^2 + 2a(x - x_0)}
 $$
 
 ### Vertical Motion
 
 Assume a particle is in motion on the $y$-axis with constant acceleration $a$. The particle was thrown upward at a velocity $ v_0 $ from vertical position (height) $ y_0 $. The constant acceleration is usually assumed to be the acceleration due to gravity (i.e. $ a = -g $)
 
-The vertical position of the particle at time $ t $ is given by
+Vertical position:
 
 $$
     y = y_0 + v_0 t + \frac{1}{2} a t^2 = y_0 + \frac{1}{2} (v_0 + v)t
 $$
 
-The velocity of the particle at time $ t $ is given by
+Velocity:
 
 $$
-    v = v_0 + a t
-$$
-
-The velocity at vertical position $ y $ is given by
-
-$$
-    v^2 = v_0^2 + 2a(y - y_0)
+    v = v_0 + a t = \sqrt{v_0^2 + 2a(y - y_0)}
 $$
 
 ## Motion in Two and Three Dimensions
@@ -88,10 +76,26 @@ $$
     y = x \tan \theta - \frac{g x^2}{2 v_0^2 \cos^2 \theta}
 $$
 
-### Circular Motion
+### Uniform Circular Motion
 
 $$
     a_c = \frac{v^2}{r} = \omega^2 r
+$$
+
+### Circular Motion
+
+For constant angular acceleration, the equations of rotational motion are analogous to those of linear motion.
+
+Angular position:
+
+$$
+\boxed{\theta=\theta_0+\omega_0t+\frac12\alpha t^2 = \theta_0 + \frac{1}{2}(\omega_0+\omega)t}
+$$
+
+Angular velocity:
+
+$$
+\boxed{\omega=\omega_0+\alpha t =\sqrt{\omega_0^2+2\alpha(\theta-\theta_0)}}
 $$
 
 ## Relative Motion

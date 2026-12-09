@@ -1,5 +1,5 @@
 ---
-title: Two-Body Problem
+title: Gravitation
 ---
 
 import Callout from '@components/Callout.astro';
@@ -8,273 +8,293 @@ import Figure from '@components/Figure.astro';
 import Mermaid from '@components/Mermaid.astro';
 import Toggle from '@components/Toggle.astro';
 
-## Two-Body System
-
-The **two-body problem** concerns the motion of two particles interacting through a mutual force. The problem can be separated into two independent parts:
-
-1. the motion of the center of mass of the system
-2. the motion of one body relative to the other
-
-For a central interaction or central force, the second part becomes an ordinary **one-body central-force problem**.
-
-Consider two particles with masses $m_1$ and $m_2$, positions $\mathbf r_1$ and $\mathbf r_2$, and they interact through an internal force $\mathbf F$.
-
-By Newton's third law,
+## Gravitational Field
 
 $$
-\mathbf F_{12}=-\mathbf F_{21}.
+    \boxed{\mathbf g = - \nabla \phi_g}
 $$
 
-The equations of motion are therefore
+For a massive particle,
 
 $$
-m_1\ddot{\mathbf r}_1=\mathbf F_{21},
-\quad
-m_2\ddot{\mathbf r}_2=\mathbf F_{12}.
+    \boxed{\mathbf g = - \dfrac{GM}{r^2} \mathbf{\hat r}}
 $$
 
-For a central interaction, the force depends only on the separation and acts along the line joining the particles.
+## Gravitational Potential
+
+**Gravitational potential** at a point is the gravitational potential energy per unit mass at that point.
 
 $$
-r=|\mathbf r_1-\mathbf r_2|
+\boxed{V=\frac{U}{m}}
 $$
 
-Thus,
+For a point mass $M$, taking the potential to be zero at infinity,
+
+$$
+\boxed{V=-\frac{GM}{r}}
+$$
+
+For a continuous mass distribution,
+
+$$
+V=-G\int\frac{dm}{r}
+$$
+
+The gravitational field is related to the gravitational potential by
+
+$$
+\boxed{\mathbf g=-\nabla V}
+$$
+
+For a spherically symmetric distribution,
+
+$$
+g=-\frac{dV}{dr}
+$$
+
+The SI unit of gravitational potential is $\mathrm{J\,kg^{-1}}$.
+
+### Gravitational Potential of a Sphere
+
+For a uniform solid sphere of mass $M$ and radius $R$, taking the potential to be zero at infinity:
+
+| Region | Gravitational potential |
+|:-------|:------------------------|
+| Outside $(r\geq R)$ | $\displaystyle \boxed{V=-\frac{GM}{r}}$ |
+| On the surface $(r=R)$ | $\displaystyle \boxed{V=-\frac{GM}{R}}$ |
+| Inside $(r<R)$ | $\displaystyle \boxed{V=-\frac{GM}{2R}\left(3-\frac{r^2}{R^2}\right)}$ |
+
+### Gravitational Potential of a Spherical Shell
+
+For a uniform spherical shell of mass $M$ and radius $R$:
+
+| Region | Gravitational potential |
+|:-------|:------------------------|
+| Outside $(r>R)$ | $\displaystyle \boxed{V=-\frac{GM}{r}}$ |
+| On the surface $(r=R)$ | $\displaystyle \boxed{V=-\frac{GM}{R}}$ |
+| Inside $(r<R)$ | $\displaystyle \boxed{V=-\frac{GM}{R}}$ |
+
+The potential inside a spherical shell is constant, although the gravitational field vanishes throughout its interior.
+
+## Gravitational Flux
+
+$$
+    \boxed{\Phi_g = \oint_{\partial V} \mathbf g \cdot \mathrm d \mathbf A 
+            = \iiint_V \nabla \cdot \mathbf g \, \mathrm dV}
+$$
+
+## Laws of Gravitation
+
+### Newton's Law of Gravitation
+
+Newton's law of gravitation states that, every point mass attracts every single other point mass by a force acting along the line intersecting both points. The force is proportional to the two masses and inversely proportional to the square of the distance between them:
+
+$$
+    \boxed{\mathbf F = - \frac{GMm}{r^2} \hat{\mathbf r}}
+$$
+
+where
+
+- $\mathbf F$ is the is the force between the objects
+- $G$ is the Newtonian constant of gravitation
+- $M$ is the mass of the first object
+- $m$ is the mass of the second object
+- $r$ is the distance between the centers of the masses
+- $\mathbf r$ is the unit vector from the first object to the second object
+
+### Gauss's Law for Gravity
+
+Gravitational flux through a closed surface is proportional to the mass enclosed by the surface.
+
+$$
+    \boxed{\Phi_g = -4 \pi GM}
+$$
+
+$$
+    \implies \oint_{\partial V} \mathbf g \cdot \mathrm d \mathbf A = -4 \pi GM \qquad \text{(Integral Form)}
+$$
+
+$$
+    \implies \nabla \cdot \mathbf g = -4 \pi G \rho \qquad \text{(Differential Form)}
+$$
+
+### Poisson's Equation for Gravity
+
+$$
+    \boxed{\nabla^2 \phi_g = 4 \pi G \rho}
+$$
+
+## Work and Energy in a Gravitational Field
+
+The **work done by a gravitational field** in moving a particle between two points is equal to the negative change in its gravitational potential energy.
+
+$$
+\boxed{W_g=-\Delta U=U_i-U_f}
+$$
+
+For a particle of mass $m$ moving between distances $r_i$ and $r_f$ from a point mass $M$,
+
+$$
+\boxed{W_g=GMm\left(\frac{1}{r_f}-\frac{1}{r_i}\right)}
+$$
+
+Since gravitational force is conservative, the work done depends only on the initial and final positions, not on the path taken.
+
+### Conservation of Mechanical Energy
+
+In the absence of non-conservative forces, the total mechanical energy of a particle in a gravitational field remains constant.
+
+$$
+\boxed{E=K+U=\text{constant}}
+$$
+
+For a particle of mass $m$ moving under the gravitational influence of a point mass $M$,
+
+$$
+\boxed{E=\frac12 mv^2-\frac{GMm}{r}}
+$$
+
+Consequently, between any two positions,
 
 $$
 \boxed{
-\mathbf F_{12}
+\frac12 mv_i^2-\frac{GMm}{r_i}
 =
-F(r)\hat{\mathbf r}
+\frac12 mv_f^2-\frac{GMm}{r_f}
 }
 $$
 
-where the relative position vector is
+### Gravitational Potential Energy Near the Surface
+
+For a particle of mass $m$ at a height $h$ above the surface of a spherical body of mass $M$ and radius $R$,
 
 $$
-\boxed{\mathbf r=\mathbf r_1-\mathbf r_2}
+U=-\frac{GMm}{R+h}
 $$
 
-The two equations above are coupled because each particle's motion depends on the other. The purpose of the two-body reduction is to uncouple them.
-
-### Center-of-Mass and Relative Coordinates
-
-The coupled equations of motion for a two-body system can be uncoupled using the center-of-mass and relative position as coordinates of the system, instead of the original positions of the particles.
-
-The corresponding transformation $(\mathbf r_1, \mathbf r_2) \to (\mathbf R, \mathbf r)$, where $\mathbf R$ is the center-of-mass and $\mathbf r$ is the relative position, is:
+For $h\ll R$, the change in gravitational potential energy relative to the surface is approximately
 
 $$
-    \boxed{\mathbf R = \frac{m_1 \mathbf r_1 + m_2 \mathbf r_2}{M}},
-    \quad
-    \boxed{\mathbf r = \mathbf r_1 - \mathbf r_2}
+\boxed{\Delta U=mgh}
 $$
 
-where $M = m_1 + m_2$ is the total mass. $\mathbf R$ describes the position of the entire system's center of mass and $\mathbf r$ describes the position of particle $1$ relative to particle $2$.
+where $g=GM/R^2$ is the gravitational acceleration at the surface.
 
-The inverse transformation $(\mathbf R, \mathbf r) \to (\mathbf r_1, \mathbf r_2)$ returns the original coordinates and is given by
+## Gravitation of Spherical Bodies
 
-$$
-    \boxed{\mathbf r_1 = \mathbf R + \frac{m_2}{M} \mathbf r},
-    \quad
-    \boxed{\mathbf r_2 = \mathbf R - \frac{m_1}{M} \mathbf r}
-$$
+### Shell Theorem
 
-### Equation of Motion for Center-of-Mass Coordinate
+Shell theorem states that, a spherically symmetric body affects external objects gravitationally as though all of its mass were concentrated at a point at its center. If the body is a spherically symmetric shell (i.e. a hollow sphere), no net gravitational force is exerted by the shell on any object inside, regardless of the object's location within the shell.
 
-The two-body system, when isolated, moves according to
+### Gravitation of a Sphere
 
-$$
-    \boxed{\ddot{\mathbf R} = \mathbf 0} \implies \mathbf R = \mathbf R_0 + \mathbf V_{\text{CM}} \, t
-$$
+| Location                           | Equation                                                     |
+|:---------------------------------|--------------------------------------------------------------|
+| On the surface                   | $$\boxed{g = \dfrac{GM}{R^2}}$$                              |
+| At a height $h$ from the surface | $$\boxed{g_h = \dfrac{g}{\left(1 + \dfrac{h}{R}\right)^2}}$$ |
+| At a depth $d$ from the surface  | $$\boxed{g_d = \left(1 - \dfrac{d}{R}\right) g}$$            |
 
-where $\mathbf V_{\text{CM}} = \dot{\mathbf R}$ is the velocity of the center of mass, which is constant for the isolated system. This completely separates the translational motion of the system from its internal motion.
+### Gravitation of a Spherical Shell
 
-When an external force $\mathbf F_{\textrm{ext}}$ is applied to the two-body system, the center-of-mass moves according to
+For a uniform spherical shell of mass $M$ and radius $R$:
 
-$$
-    \mathbf F_{\textrm{ext}} = M \ddot{\mathbf R}
-$$
+| Location | Equation |
+|:-------|:---------|
+| Outside the shell $(r>R)$ | $$\boxed{g = \dfrac{GM}{r^2}}$$ |
+| On the surface $(r=R)$ | $$\boxed{g = \dfrac{GM}{R^2}}$$ |
+| Inside the shell $(r<R)$ | $$\boxed{g = 0}$$ |
 
-<Toggle title="Derivation">
+### Gravitation of a Rotating Sphere
 
-The center-of-mass of the two-body system is
-
-$$
-    \mathbf R = \frac{m_1 \mathbf r_1 + m_2 \mathbf r_2}{M}
-$$
-
-where $M = m_1 + m_2$ is the total mass.
-
-The net internal force is, therefore,
+For a sphere rotating with angular velocity $\omega$, the effective gravitational acceleration at latitude $\lambda$ is
 
 $$
-    \mathbf F = M \ddot{\mathbf R} = \mathbf F_{21} + \mathbf F_{12}
+\boxed{g_{\mathrm{eff}} = g - \omega^2 R\cos^2\lambda}
 $$
 
-According to Newton's third law, the internal forces cancel $(\mathbf F_{21}+\mathbf F_{12}=0)$. So, $\mathbf F = 0$. Thus, if there is no external force,
+where $R$ is the radius of the sphere and $g$ is the gravitational acceleration in the absence of rotation.
+
+| Location | Effective gravitational acceleration |
+|:---------|:--------------------------------------|
+| At the equator $(\lambda=0^\circ)$ | $$\boxed{g_e = g-\omega^2R}$$ |
+| At the poles $(\lambda=90^\circ)$ | $$\boxed{g_p = g}$$ |
+
+The effective gravitational acceleration is minimum at the equator and maximum at the poles.
+
+*Note:* These rotating-sphere equations assume a spherical shape and account only for the centrifugal effect of rotation, neglecting rotational deformation.
+
+## Escape Speed
 
 $$
-    \mathbf F_{\textrm{net}} = \mathbf F = 0
+    \boxed{v = \sqrt{\dfrac{2GM}{r}}}
 $$
 
-$$
-    \implies M \ddot{\mathbf R} = 0
-$$
+## Kepler's Laws of Planetary Motion
+
+For gravitational motion, Newton's inverse-square law leads to the three empirical laws formulated by Johannes Kepler.
+
+### Law of Orbits
+
+The orbit of a planet is an ellipse with the Sun at one of the two foci.
 
 $$
-    \implies \ddot{\mathbf R} = 0
+    \boxed{r = \frac{a (1 - e^2)}{1 + e \cos \theta}}
 $$
 
-Which, when solved, gives
+where $e$ is the eccentricity and $a$ is the semimajor axis.
+
+### Law of Areas
+
+A line segment joining a planet and the Sun sweeps out equal areas during equal intervals of time.
 
 $$
-    \mathbf R = \mathbf R_0 + \mathbf V_{\text{CM}} \, t, \quad \mathbf V_{\text{CM}} = \text{constant}
+\boxed{\frac{dA}{dt}=\text{constant}}
 $$
 
-Hence the center of mass moves with uniform velocity.
+This follows directly from angular-momentum conservation.
 
-</Toggle>
+### Law of Periods
 
-### Equation of Motion for Relative Coordinate
-
-The equation of motion for the relative coordinate is
+The square of the period of any planet is proportional to the cube of the semi-major axis of its orbit.
 
 $$
-    \boxed{\mu \ddot{\mathbf r} = \mathbf F}
+    \boxed{T^2 = \frac{4 \pi^2}{GM} a^2}
 $$
 
-where $\mathbf F$ is the internal force (i.e., the central force) and $\mu$ is the reduced mass, defined as
+where $T$ is the orbital period and $a$ is the semimajor axis.
+
+For the exact two-body problem,
 
 $$
-    \boxed{\mu = \frac{m_1 m_2}{m_1 + m_2}}
-$$
-
-The equation of motion has exactly the same mathematical form as Newton's second law for a single particle. Therefore, the original two-body problem is equivalent to: A single fictitious particle of mass $\mu$ moving in the interaction potential as a function of the relative coordinate $\mathbf r$.
-
-If one mass is much heavier than the other $(m_2 \gg m_1)$. Then
-
-$$
-    \mu \approx m_1, \quad \mathbf R \approx \mathbf r_2
-$$
-
-Thus the center of mass lies very close to the massive body, and the two-body problem becomes approximately the familiar problem of a small body moving around a fixed massive body. This is why the motion of a planet around the Sun can often be treated as the motion of a particle of mass in the Sun's gravitational field.
-
-<Toggle title="Derivation">
-
-The equations of motion for the individual particles are
-
-$$
-    m_1 \ddot{\mathbf r}_1 = \mathbf F, \quad m_2 \ddot{\mathbf r}_2 = -\mathbf F
-$$
-
-$$
-    \implies \ddot{\mathbf r}_1 = \frac{\mathbf F}{m_1}, \quad \ddot{\mathbf r}_2 = - \frac{\mathbf F}{m_2}
-$$
-
-Subtracting the equations give
-
-$$
-    \ddot{\mathbf r}_1 - \ddot{\mathbf r}_2 = \mathbf F \left( \frac{1}{m_1} + \frac{1}{m_2} \right)
-$$
-
-Define the reduced mass $\mu$ as
-
-$$
-    \mu = \frac{m_1 m_2}{m_1 + m_2} \implies \frac{1}{\mu} = \frac{1}{m_1} + \frac{1}{m_2}
-$$
-
-And since
-
-$$
-    \ddot{\mathbf r}_1 - \ddot{\mathbf r}_2 = \ddot{\mathbf r}
-$$
-
-The relative equation becomes
-
-$$
-    \ddot{\mathbf r} = \frac{\mathbf F}{\mu} \implies \boxed{\mu\ddot{\mathbf r}=\mathbf F}
-$$
-
-</Toggle>
-
-## Energy of Two-Body Systems
-
-The total energy of a two-body system is
-
-$$
-    \boxed{E = \frac{1}{2} M \lvert \dot{\mathbf R} \rvert^2 + \left[ \frac{1}{2} \mu \lvert \mathbf r \rvert^2 + U(r) \right]}
+    \boxed{T^2 = \frac{4 \pi^2}{G (m_1 + m_2)} a^3}
 $$
 
 <Toggle title="Derivation">
 
-The total kinetic energy of the two particles in a two-body system is
+The orbital period $T$ is the time required for one complete orbit. For a circular orbit,
 
 $$
-    K = \frac{1}{2} m_1 v_1^2 + \frac{1}{2} m_2 v_2^2
+    T = \frac{2 \pi r}{v}
 $$
 
-Using the center-of-mass and relative coordinates, this separates into
+Using
 
 $$
-    K = \frac{1}{2} M \lvert \dot{\mathbf R} \rvert^2 + \frac{1}{2} \mu \lvert \mathbf r \rvert^2 = \frac{1}{2} M V_{\textrm{CM}}^2 + \frac{1}{2} \mu v^2
+    v = \sqrt{\frac{GM}{r}}
 $$
 
-Therefore, for a conservative interaction, the total energy is
+we obtain
 
 $$
-    \boxed{E = \frac{1}{2} M \lvert \dot{\mathbf R} \rvert^2 + \left[ \frac{1}{2} \mu \lvert \dot{\mathbf r} \rvert^2 + U(r) \right]} = E_{\textrm{CM}} + E_{\textrm{rel}}
+    \boxed{T = 2 \pi \sqrt{\frac{r^3}{GM}}}
 $$
 
-The center-of-mass motion and internal relative motion can therefore be treated independently.
-
-</Toggle>
-
-## Energy of the Relative Motion
-
-The orbit of a two-body system depends on the relative motion of the system. The energy of the relative motion of particles in a two-body system under a central force is
+For an elliptical orbit,
 
 $$
-    \boxed{E = \frac{1}{2} \mu \dot r^2 + \frac{L^2}{2 \mu r^2} + U(r)} = \frac{1}{2} \mu \dot r^2 + U_{\mathrm{eff}}(r)
+    \boxed{T = 2 \pi \sqrt{\frac{a^3}{GM}}}
 $$
 
-where $U_{\mathrm{eff}}(r)$ is the effective potential, given by
-
-$$
-    U_{\mathrm{eff}}(r) = \frac{L^2}{2 \mu r^2} + U(r)
-$$
-
-<Toggle title="Derivation">
-
-The relative energy of the system is
-
-$$
-    E_{\textrm{rel}} = \frac{1}{2} \mu \lvert \dot{\mathbf r} \rvert^2 + U(r)
-$$
-
-For a central interaction, the relative coordinate behaves exactly like the position of a particle moving under a central force. So, in polar coordinates,
-
-$$
-    \lvert \dot{\mathbf r} \rvert^2 = \dot r^2 + r^2 \dot \theta^2
-$$
-
-Therefore,
-
-$$
-    E_{\textrm{rel}} = \frac{1}{2} \mu \dot r^2 + \frac{1}{2} \mu r^2 \dot \theta^2 + U(r)
-$$
-
-For a central interaction, the angular momentum is conserved.
-
-$$
-    L = \mu r^2 \dot \theta \implies \frac{1}{2} \mu r^2 \dot \theta^2 = \frac{L^2}{2 \mu r^2}
-$$
-
-Thus, the energy equation for relative motion is
-
-$$
-    \boxed{E = \frac{1}{2} \mu \dot r^2 + \frac{L^2}{2 \mu r^2} + U(r)}
-$$
-
-Thus both particles orbit their common center of mass while their separation vector follows the relative orbit.
+Therefore, the period depends on the semimajor axis, not directly on eccentricity.
 
 </Toggle>

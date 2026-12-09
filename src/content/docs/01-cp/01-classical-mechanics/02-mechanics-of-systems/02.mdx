@@ -9,3 +9,149 @@ import Mermaid from '@components/Mermaid.astro';
 import Toggle from '@components/Toggle.astro';
 
 ## Rigid Body
+
+A **rigid body** is an idealized system of particles in which the distance between any two particles remains constant, regardless of the forces acting on the body.
+
+A rigid body may undergo translation, rotation, or a combination of both.
+
+### Degrees of Freedom
+
+The **degrees of freedom** of a body are the number of independent coordinates required to specify its configuration.
+
+A free rigid body in three-dimensional space has six degrees of freedom:
+
+- Three translational degrees of freedom, specifying the position of its center of mass.
+- Three rotational degrees of freedom, specifying its orientation.
+
+### Translation of Rigid Bodies
+
+**Translational motion** occurs when every particle of a rigid body undergoes the same displacement over a given time interval.
+
+The motion of a rigid body in pure translation can be described entirely by the motion of its center of mass.
+
+### Rotation of Rigid Bodies
+
+**Rotational motion** occurs when a rigid body changes its orientation about an axis of rotation.
+
+For rotation about a fixed axis, every particle of the body moves along a circular path centered on that axis. All particles share the same angular displacement, angular velocity, and angular acceleration.
+
+## Angular Velocity Vector
+
+The **angular velocity vector** $\boldsymbol{\omega}$ points along the axis of rotation, with its direction determined by the right-hand rule.
+
+The linear velocity of a particle relative to a reference point $O$ on the rigid body is
+
+$$
+\boxed{\mathbf v=\boldsymbol{\omega}\times\mathbf r}
+$$
+
+where $\mathbf r$ is the position vector of the particle relative to $O$.
+
+For a body undergoing both translation and rotation,
+
+$$
+\boxed{\mathbf v_P=\mathbf v_O+\boldsymbol{\omega}\times\mathbf r_{P/O}}
+$$
+
+## General Rotational Motion
+
+The most general motion of a rigid body can be described as the combination of the translation of a reference point and rotation about that point.
+
+The acceleration of a particle $P$ relative to a reference point $O$ is
+
+$$
+\boxed{
+\mathbf a_P=\mathbf a_O+
+\boldsymbol{\alpha}\times\mathbf r_{P/O}
++\boldsymbol{\omega}\times
+(\boldsymbol{\omega}\times\mathbf r_{P/O})
+}
+$$
+
+where $\boldsymbol{\alpha}$ is the angular acceleration.
+
+## Instantaneous Axis of Rotation
+
+At any instant, the motion of a rigid body can be represented as rotation about an instantaneous axis, together with any translation along that axis.
+
+For planar motion, the instantaneous center of rotation is the point whose velocity is zero at that instant.
+
+## Rolling Motion
+
+**Rolling motion** is the combination of translational and rotational motion of a body.
+
+For pure rolling without slipping, the velocity of the point of contact with the surface is zero relative to the surface.
+
+For a body of radius $R$,
+
+$$
+\boxed{v_{\mathrm{CM}}=R\omega}
+$$
+
+and
+
+$$
+\boxed{a_{\mathrm{CM}}=R\alpha}
+$$
+
+where $v_{\mathrm{CM}}$ and $a_{\mathrm{CM}}$ are the translational velocity and tangential acceleration of the center of mass.
+
+## Rotational Dynamics
+
+For a rigid body rotating about a fixed axis, the net external torque equals the product of its moment of inertia and angular acceleration.
+
+$$
+\boxed{\sum\tau=I\alpha}
+$$
+
+This is the rotational analogue of Newton's second law.
+
+## Rotational Kinetic Energy
+
+The **rotational kinetic energy** of a rigid body rotating about a fixed axis is
+
+$$
+\boxed{K_{\mathrm{rot}}=\frac12 I\omega^2}
+$$
+
+For a body undergoing both translation and rotation,
+
+$$
+\boxed{K=\frac12 Mv_{\mathrm{CM}}^2+\frac12 I_{\mathrm{CM}}\omega^2}
+$$
+
+## Work and Power in Rotational Motion
+
+The work done by a torque during an angular displacement is
+
+$$
+\boxed{W=\int_{\theta_i}^{\theta_f}\tau\,\mathrm d\theta}
+$$
+
+For constant torque,
+
+$$
+\boxed{W=\tau(\theta_f-\theta_i)}
+$$
+
+The instantaneous power delivered by a torque is
+
+$$
+\boxed{P=\boldsymbol{\tau}\cdot\boldsymbol{\omega}}
+$$
+
+## Equilibrium of Rigid Bodies
+
+A rigid body is in **static equilibrium** when both its translational and rotational accelerations are zero.
+
+The conditions for equilibrium are
+
+$$
+\boxed{\sum\mathbf F=0}
+$$
+
+$$
+\boxed{\sum\boldsymbol{\tau}=0}
+$$
+
+The first condition ensures translational equilibrium, while the second ensures rotational equilibrium.

@@ -133,7 +133,7 @@ const is404 = /\/404\/?$/.test(Astro.url.pathname);
     }
   }
 
-  @media (max-width: 49.99rem) {
+  @media (max-width: 50rem) {
     /* title | search | links + theme (pages without a sidebar) */
     .bar {
       grid-template-columns: minmax(0, 1fr) auto auto;
@@ -143,7 +143,7 @@ const is404 = /\/404\/?$/.test(Astro.url.pathname);
        menu button is fixed at the inline end, so leave it room. */
     .bar.has-sidebar {
       grid-template-columns: minmax(0, 1fr) auto;
-      padding-inline-end: 2.75rem;
+      /* padding-inline-end: 2.75rem; */
     }
     .bar.has-sidebar .end {
       display: none;

@@ -24,6 +24,14 @@ export default defineConfig({
     title: SITE.title,
     description: SITE.description,
     favicon: '/favicon.svg',
+    defaultLocale: 'root',
+      locales: {
+        root: {
+          label: 'English',
+          lang: 'en',
+        },
+        // Add other languages here if needed
+      },
     // src/pages/404.astro provides the custom 404 page.
     disable404Route: true,
     customCss: ['./src/styles/global.css', './src/styles/print.css'],
@@ -39,7 +47,6 @@ export default defineConfig({
       TwoColumnContent: './src/components/starlight/TwoColumnContent.astro',
       Pagination: './src/components/starlight/Pagination.astro',
       ThemeSelect: './src/components/starlight/ThemeSelect.astro',
-      MobileMenuFooter: './src/components/starlight/MobileMenuFooter.astro',
     },
     head: [
       { tag: 'link', attrs: { rel: 'preconnect', href: 'https://fonts.googleapis.com' } },

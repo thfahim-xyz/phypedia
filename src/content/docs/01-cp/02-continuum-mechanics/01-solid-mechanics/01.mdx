@@ -8,41 +8,199 @@ import Figure from '@components/Figure.astro';
 import Mermaid from '@components/Mermaid.astro';
 import Toggle from '@components/Toggle.astro';
 
-##  Solid Body
+## Solid Body
 
+A **solid body** is a collection of matter whose constituent particles maintain approximately fixed relative positions under applied forces. Unlike fluids, solids resist shear deformation and can sustain static shear stress.
 
+The resistance of a solid to deformation depends on its material properties and internal structure.
 
-##  Mechanical Equilibrium
+## Mechanical Equilibrium
 
+A body is in **mechanical equilibrium** when the resultant force and resultant torque acting on it vanish.
 
+$$
+\sum \mathbf{F} = \mathbf{0},
+\qquad
+\sum \boldsymbol{\tau} = \mathbf{0}
+$$
 
-##  Deformations
+The first condition ensures translational equilibrium, while the second ensures rotational equilibrium.
 
+## Deformations
 
+**Deformation** is the change in the shape or dimensions of a body due to external forces or changes in its physical conditions.
 
-##  Mass Density
+Depending on the nature of the applied forces, deformation may involve changes in length, volume, or shape.
 
+- **Longitudinal deformation:** Change in length.
+- **Volumetric deformation:** Change in volume.
+- **Shear deformation:** Change in shape due to relative displacement of parallel layers.
 
+Deformation may be elastic or plastic, depending on whether the body returns to its original configuration after the applied forces are removed.
 
-##  Stress (+ Cauchy Stress Tensor)
+## Mass Density
 
+**Mass density** is the mass contained per unit volume of a substance.
 
+$$
+\rho = \frac{m}{V}
+$$
 
-##  Strain (+ Cauchy Strain Tensor)
+where $m$ is the mass and $V$ is the volume.
 
+For a non-uniformly distributed mass, the local density is defined as
 
+$$
+\rho = \frac{dm}{dV}
+$$
 
-##  Moduli of Elasticity
+## Stress
 
+**Stress** is the internal restoring force developed per unit area within a body in response to an externally applied force.
 
+**Normal Stress:** For a uniformly distributed force acting perpendicular to a surface, the normal stress is
 
-##  Poisson's Ratio
+$$
+\sigma = \frac{F_\perp}{A}
+$$
 
+**Shear Stress:** For a tangential force, the corresponding shear stress is
 
+$$
+\tau = \frac{F_\parallel}{A}
+$$
 
-##  Stress-Strain Relation
+where $A$ is the cross-sectional area.
 
+## Strain
 
+**Strain** is the fractional change in the dimensions or shape of a body resulting from deformation.
 
-##  Strain Energy
+**Longitudinal Strain:** For longitudinal deformation, the longitudinal strain is
 
+$$
+\varepsilon = \frac{\Delta l}{l}
+$$
+
+**Volumetric Strain:** For volumetric deformation, the volumetric strain is
+
+$$
+\varepsilon_v = \frac{\Delta V}{V}
+$$
+
+**Shear Strain:** For small angular deformation, the shear strain is
+
+$$
+\gamma \approx \tan\theta \approx \theta
+$$
+
+where $\theta$ is the angular displacement in radians.
+
+## Moduli of Elasticity
+
+**Moduli of elasticity** are material constants that quantify the resistance of an elastic body to deformation under applied stress.
+
+Within the linear elastic limit, the principal elastic moduli are:
+
+**Young's modulus**
+
+The ratio of longitudinal stress to longitudinal strain.
+
+$$
+Y = \frac{\sigma}{\varepsilon}
+  = \frac{FL}{A\Delta l}
+$$
+
+**Bulk modulus**
+
+The ratio of hydrostatic pressure change to the resulting volumetric strain.
+
+$$
+K = -\frac{\Delta P}{\Delta V/V}
+$$
+
+The negative sign accounts for the decrease in volume under increasing pressure.
+
+**Shear modulus**
+
+The ratio of shear stress to shear strain.
+
+$$
+G = \frac{\tau}{\gamma}
+$$
+
+A larger modulus indicates greater resistance to the corresponding deformation.
+
+## Poisson's Ratio
+
+**Poisson's ratio** is the negative ratio of transverse strain to longitudinal strain in a body subjected to longitudinal deformation.
+
+$$
+\nu = -\frac{\varepsilon_{\text{transverse}}}
+{\varepsilon_{\text{longitudinal}}}
+$$
+
+For a conventional isotropic material under uniaxial tension, longitudinal elongation is accompanied by transverse contraction.
+
+Poisson's ratio is dimensionless and characterizes the relationship between longitudinal and transverse deformation.
+
+For an isotropic, linear elastic material, the elastic moduli are related by
+
+$$
+Y = 2G(1+\nu)
+$$
+
+and
+
+$$
+Y = 3K(1-2\nu)
+$$
+
+## Stress-Strain Relation
+
+The **stress-strain relation** describes how the internal stress of a material varies with the resulting strain.
+
+For a linearly elastic material, Hooke's law states that stress is directly proportional to strain:
+
+$$
+\sigma = Y\varepsilon
+$$
+
+Similarly, for shear deformation,
+
+$$
+\tau = G\gamma
+$$
+
+and for volumetric deformation,
+
+$$
+\Delta P = -K\frac{\Delta V}{V}
+$$
+
+These relations hold within the linear elastic limit, where deformation is reversible and stress is proportional to strain.
+
+The stress-strain curve characterizes the mechanical behavior of a material, including its elastic limit, yield point, and ultimate strength.
+
+## Strain Energy
+
+**Strain energy** is the elastic potential energy stored within a body as a result of deformation.
+
+For a linearly elastic body subjected to a gradually increasing force, the work done in producing deformation is stored as strain energy.
+
+$$
+U = \frac{1}{2}F\Delta l
+$$
+
+For a uniform rod under longitudinal deformation,
+
+$$
+U = \frac{1}{2}Y\varepsilon^2 V
+$$
+
+The corresponding strain energy density, or energy stored per unit volume, is
+
+$$
+u = \frac{U}{V}
+  = \frac{1}{2}\sigma\varepsilon
+$$
