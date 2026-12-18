@@ -1,0 +1,19 @@
+{
+  "title": "YouTube Playlists",
+  "description": "YouTube playlists for learning physics.",
+  "items": [
+    { "title": "Essence of calculus - 3Blue1Brown", "url": "https://youtube.com/playlist?list=PLZHQObOWTQDMsr9K-rj53DwVRMYO3t5Yr&si=XRi9UxV4iNkCUyxw" },
+    { "title": "Essence of linear algebra - 3Blue1Brown", "url": "https://youtube.com/playlist?list=PLZHQObOWTQDPD3MizzM2xVFitgF8hE_ab&si=U3pdWtJhKQ0u3a7I" },
+    { "title": "Tensors for Beginners - eigenchris", "url": "https://youtube.com/playlist?list=PLJHszsWbB6hrkmmq57lX8BV-o-YIOFsiG&si=6xtbkPqlbzMiNIKP" },
+    { "title": "Tensor Calculus - eigenchris", "url": "https://youtube.com/playlist?list=PLJHszsWbB6hpk5h8lSfBkVrpjsqvUGTCx&si=YQSCqoOYd11n5ojG" },
+    { "title": "Relativity by eigenchris - eigenchris", "url": "https://youtube.com/playlist?list=PLJHszsWbB6hqlw73QjgZcFh4DrkQLSCQa&si=hN--0xHjnOYby4EB" },
+    { "title": "Spinors for Beginners - eigenchris", "url": "https://youtube.com/playlist?list=PLJHszsWbB6hoOo_wMb0b6T44KM_ABZtBs&si=1OjbDyRgC3c369hh" },
+    { "title": "Intro to Special Relativity Course - minutephysics", "url": "https://youtube.com/playlist?list=PLoaVOjvkzQtyjhV55wZcdicAz5KexgKvm&si=S7lTnfvnbL9jwDYT" },
+    { "title": "Lagrangian Mechanics Sequence - Physics with Elliot", "url": "https://youtube.com/playlist?list=PL-IZN8QRUw-xRsoJPtXBlJyWlWrjVEF0x&si=Jix04hZ8oPInsSYr" },
+    { "title": "Hamiltonian Mechanics Sequence - Physics with Elliot", "url": "https://youtube.com/playlist?list=PL-IZN8QRUw-zBECgfYLuDQ3qkWsXWAGhM&si=Od6lwCYj0gIyXWtK" },
+    { "title": "Physics Mini Lessons - Physics with Elliot", "url": "https://youtube.com/playlist?list=PL-IZN8QRUw-ykZ0yIZ-I5jeByyYHmcCcF&si=b23_CSYOVITAnVam" },
+    { "title": "Statics - The Efficient Engineer", "url": "https://youtube.com/playlist?list=PLEYqyyrm-hQ1dsCjNLeS4qLWLuuXoD2MQ&si=qZcT5W0Ra-HSBvJ_" },
+    { "title": "Fluid Mechanics - The Efficient Engineer", "url": "https://youtube.com/playlist?list=PLEYqyyrm-hQ09B9JWzypjjTMAITgUItVh&si=6GbpgypqR2xMQ82P" },
+    { "title": "Material Properties - The Efficient Engineer", "url": "https://youtube.com/playlist?list=PLEYqyyrm-hQ1BC1Meqj7DMIoPSS7TTy16&si=REOGGC3RkhzMPZ0s" }
+  ]
+}

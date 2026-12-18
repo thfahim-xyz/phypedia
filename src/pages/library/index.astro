@@ -65,7 +65,7 @@ const host = (url: string) => new URL(url).hostname.replace(/^www\./, '');
                 {group.data.items.map((item) => (
                   <li data-book data-text={`${item.title} ${item.by ?? ''} $    {group.data.title}`.toLowerCase()}>
                     <a class="card" href={item.url} target="_blank"     rel="noopener noreferrer">
-                      <span class="host">{host(item.url)}</span>
+                      {/* <span class="host">{host(item.url)}</span> */}
                       <span class="card-title">
                         {item.title}
                         <span class="sr-only"> (opens in a new tab)</span>

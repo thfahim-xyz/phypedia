@@ -1,5 +1,5 @@
 ---
-title: Dynamic Quantities
+title: Principles of Classical Mechanics
 ---
 
 import Callout from '@components/Callout.astro';
@@ -8,351 +8,96 @@ import Figure from '@components/Figure.astro';
 import Mermaid from '@components/Mermaid.astro';
 import Toggle from '@components/Toggle.astro';
 
-## Translational Dynamic Quantities
+## Newton's Laws of Motion
 
-### Mass
+### Newton's First Law
 
-Mass is an intrinsic, positive scalar property of a body that quantifies its resistance to acceleration under the action of forces.
+Newton's first law (AKA law of inertia) states that:
 
-**Properties:**
+**A body remains at rest, or continues to move with constant velocity in a straight line, unless acted upon by a nonzero net external force.**
 
-- **Inertia:** Mass measures resistance to acceleration.
-- **Intrinsic:** Mass belongs to the object itself.
-- **Additivity:** Total mass of a system equals the sum of its parts.
-- **Positivity:** Mass is always positive.
-- **Gravitational Equivalence:** In Newtonian gravitation, inertial mass is the same as gravitational mass.
+Mathematically,
 
-### Momentum
-
-Momentum is a physical quantity that describes the motion of an object and its resistance to being stopped.
-
-Linear momentum is the product of an object's mass and its velocity.
-
-$$
-    \boxed{\mathbf p = m \mathbf v}
-$$
-
-### Force
-
-A force is an action that can cause an object to change its velocity or shape, or to resist other forces, or to cause changes of pressure in a fluid.
-
-$$
-    \boxed{\mathbf F = \dot{\mathbf p}}
-$$
-
-<Toggle title="Examples">
-
-**Gravitational Force:** Gravitational force is the force exerted by gravitational fields.
-
-$$
-    F_g = mg
-$$
-
-**Electric Force:** The electric force is the force exerted by electric fields.
-
-$$
-    F_e = qE
-$$
-
-**Magnetic Force:** The magnetic force is the force exerted by magnetic fields.
-
-$$
-    F_m = qvB \sin \theta
-$$
-
-**Normal Force:** The normal force is the component of a contact force that is perpendicular to the surface that an object contacts.
-
-$$
-    F_n
-$$
-
-**Spring Force:** Spring force is the restoring force produced when a spring or spring-like object is stretched or compressed.
-
-$$
-    F_s = -k x
-$$
-
-**Linear Drag Force:** Linear drag force is the force that resists motion through a fluid and is proportional to velocity.
-
-$$
-    F_d = -bv
-$$
-
-**Quadratic Drag Force:** Quadratic drag force is the force that resists motion through a fluid and is proportional to the square of speed.
-
-$$
-    F_D = \frac{1}{2} \rho v^2 C_D A
-$$
-
-**Dry Friction:** Dry friction is the friction force between two solid surfaces in contact, without lubrication. Given by
-
-$$
-    f =
-    \begin{cases}
-        F \, , & F \leq \mu_s F_n \\
-        \mu_k F_n \, , & F > \mu_s F_n
-    \end{cases}
-$$
-
-</Toggle>
-
-#### Conservative Force
-
-A force $\mathbf F$ is conservative if there exists a scalar potential energy function $\phi$ such that
-
-$$
-    \mathbf F = - \nabla \phi
-$$
-
-The properties of a conservative force are:
-
-- **Mechanical Energy Conservation:** A conservative force conserves mechanical energy.
-
-    $$
-        E = K + U = \text{constant}
-    $$
-
-- **Path Independence:** The work done by a conservative force is path independent.
-
-    $$
-        \int_{C_1} \mathbf F \cdot \mathrm d \mathbf r = \int_{C_2} \mathbf F \cdot \mathrm d \mathbf r
-    $$
-
-- **Zero Work in a Loop:** If the conservative force does work in a closed loop, the total work done is zero.
-
-    $$
-        W = \oint \mathbf F \cdot \mathrm d \mathbf r
-    $$
-
-- **Irrotational:** The curl of the conservative force field is zero.
-
-    $$
-        \nabla \times \mathbf F = \mathbf 0
-    $$
-
-#### Centripetal Force
-
-Centripetal force is the net force directed toward the center of a curved path that causes an object to follow that path.
-
-$$
-    \mathbf F_c = -m \omega^2 r \hat{\mathbf r}
-$$
-
-Centripetal force is the radial inward component of the net force acting on an object, which causes it to follow a curved path. It is not a separate force, but the name given to the net inward force required for curved motion.
-
-#### Central Force
-
-A central force is a force that is directed towards or away from a point.
-
-$$
-    \mathbf F \equiv \mathbf F (\mathbf r) = F(r) \hat{\mathbf r}
-$$
-
-An object moving under the influence of any central force always conserves angular momentum. Central force is conservative if and only if it is spherically symmetric (or rotationally invariant).
-
-### Impulse
-
-Impulse is the change in momentum of an object.
-
 $$
-    \boxed{\mathrm J = \Delta \mathbf p} = \int F \, \mathrm d t
+    \boxed{\mathbf F_{\mathrm{net}} = 0 \implies \mathbf a_{\mathrm{net}} = 0}
 $$
 
-## Rotational Dynamic Quantities
+This law establishes the **natural state of motion**. Contrary to everyday experience, a force is not required to maintain motion. Instead, a force is only required to change the state of motion (i.e., to produce an acceleration). It also introduces **inertia**, which is the tendency of matter to resist changes in its state of motion.
 
-### Moment of Inertia
+Newton's first law also defines the concept of an **inertial reference frame**. An inertial frame is one in which a body experiencing zero net external force moves with constant velocity. Newton's laws are strictly valid only in inertial frames.
 
-Moment of inertia is a measure of an object’s resistance to changes in its rotational motion about a given axis.
+### Newton's Second Law
 
-For discrete masses,
+Newton's second law states that:
 
-$$
-    \boxed{I = \sum mr^2}
-$$
-
-For continuous mass distributions,
-
-$$
-    \boxed{I = \int r^2 \, \mathrm d m}
-$$
-
-<Toggle title="Examples" open="true">
-
-Thin Rod: 
-
-$$
-    I = \frac{1}{12}ML^2 \qquad \text{(About the perpendicular axis through the center)}
-$$
-
-Thin Plate: 
-
-$$
-    I = \frac{1}{12}M(a^2 + b^2) \qquad \text{(About the perpendicular axis through the center)}
-$$
-
-Solid Sphere: 
-
-$$
-    I = \frac{2}{3}MR^2 \qquad \text{(About any diameter)}
-$$
-
-Spherical Shell:
-
-$$
-    I = \frac{2}{5}MR^2 \qquad \text{(About any diameter)}
-$$
-
-Solid Cylinder: 
-
-$$
-    I = \frac{1}{2}MR^2 \qquad \text{(About the central symmetry axis)}
-$$
-
-Thin Ring:
-
-$$
-    I = MR^2 \qquad \text{(About the central symmetry axis)}
-$$
-
-</Toggle>
-
-#### Radius of Gyration
-
-The **radius of gyration** $k$ is the perpendicular distance from an axis at which the entire mass of a body could be concentrated without changing its moment of inertia.
-
-$$
-\boxed{I=Mk^2}
-$$
+**The net force acting on an object is proportional to the net acceleration of that object.**
 
-$$
-\boxed{k=\sqrt{\frac{I}{M}}}
-$$
-
-#### Parallel Axis Theorem
-
-The **parallel axis theorem** relates the moment of inertia about an arbitrary axis to that about a parallel axis passing through the center of mass.
-
-$$
-\boxed{I=I_{\mathrm{CM}}+Md^2}
-$$
-
-where $M$ is the total mass of the body and $d$ is the perpendicular distance between the two axes.
-
-#### Perpendicular Axis Theorem
+Mathematically,
 
-For a plane lamina, the moment of inertia about an axis perpendicular to its plane equals the sum of the moments of inertia about two mutually perpendicular axes in its plane, intersecting at the same point.
-
 $$
-\boxed{I_z=I_x+I_y}
+    \boxed{\mathbf F_{\mathrm{net}} = m \mathbf a_{\mathrm{net}}}
 $$
-
-### Angular Momentum
 
-Angular momentum is the quantity that measures rotational motion of an object about a point or axis.
+where
 
 $$
-    \boxed{\mathbf L = \mathbf r \times \mathbf p}
+    \mathbf F_{\mathrm{net}} = \sum \mathbf F
 $$
-
-It is the rotational analogue of linear momentum.
-
-### Torque
 
-Torque is the rotational effect produced by a force applied at a distance from a pivot. It is the rotational analogue of force.
+### Newton's Third Law
 
-$$
-    \boxed{\boldsymbol \tau = \mathbf r \times \mathbf F}
-$$
+Newton's third law states that:
 
-Torque is also the rate of change of angular momentum with respect to time.
-
-$$
-    \boldsymbol \tau = \dot{\mathbf L}
-$$
+**If body A exerts a force on body B, then body B simultaneously exerts a force on body A that is equal in magnitude and opposite in direction.**
 
-### Angular Impulse
+Mathematically,
 
 $$
-    \boxed{\Delta L = \int \tau \, \mathrm d t}
+    \boxed{\mathbf F_{AB} = - \mathbf F_{BA}}
 $$
 
-## Work
+The two forces are known as an **action–reaction pair**. It reflects the mutual nature of interactions: forces always arise from interactions between two bodies. No isolated force exists independently; every force is one member of an action–reaction pair.
 
-In general, work is the change in energy of any physical system.
+Because the forces act on different objects, **they do not cancel each other**. Each force contributes to the motion of the body on which it acts according to Newton's second law.
 
-$$
-    \boxed{W = \Delta E}
-$$
-
-Work is the energy transferred to or from an object via the application of force along a displacement.
-
-$$
-    \boxed{W = \int_C \mathbf F \cdot \mathrm d \mathbf r}
-$$
+## Work–Energy Principle
 
-Work done against a force field $(W_{ON})$ gives energy to the system. Work done by a force field $(W_{BY})$ takes away energy from the system.
+The total work done by the net force acting on an object is equal to the change in its kinetic energy.
 
 $$
-    W_{ON} = -W_{BY}
+    \boxed{W = \Delta K} \implies K = K_0 + W
 $$
 
-## Energy
+## Conservation of Energy
 
-Energy is the fundamental capacity of an object or a system to do work or to cause change. Energy can exist in various forms such as kinetic energy, potential energy, mass energy, mechanical energy, thermal energy, electrical energy, radiant energy, etc. 
+Energy cannot be created or destroyed, but can only change forms. In other words, we cannot gain energy in one form without losing energy in another form.
 
-### Kinetic Energy
+Total mechanical energy of an isolated system is conserved.
 
-Kinetic energy is the form of energy that an object possesses due to its motion.
-
-#### Translational Kinetic Energy
-
 $$
-    \boxed{K = \frac{p^2}{2m} = \frac{1}{2} m v^2}
+    \boxed{E = K + U = \text{constant}} \qquad \text{(For isolated systems)}
 $$
-
-#### Rotational Kinetic Energy
 
-$$
-    \boxed{K = \frac{L^2}{2I} = \frac{1}{2} I \omega^2}
-$$
+This law emerges from the time-translational symmetry of the system.
 
-### Potential Energy
+## Conservation of Momentum
 
-Potential energy is the stored energy an object or system possesses due to its position, arrangement, or state.
+### Conservation of Linear Momentum
 
-It is not possible to directly measure the potential energy of a system in an absolute sense, since potential energy is a relative quantity defined by an arbitrary reference point. Only changes in potential energy $(\Delta U)$  are physically meaningful and measurable.
+Total linear momentum of an isolated system is conserved.
 
 $$
-    \boxed{\Delta U = -W}
+    \boxed{\sum \mathbf p = \text{constant}} \qquad \text{(For an isolated system)}
 $$
 
-Potential energy only exists if the force is conservative. Every conservative force has potential energy and a potential energy function associated with it.
+This law emerges from the translational symmetry of the system.
 
-$$
-    \mathbf F = -\nabla U
-$$
+### Conservation of Angular Momentum
 
-Work done against a force field $(W_{ON})$ increases the potential energy of the system (i.e., gives energy to the system). Work done by a force field $(W_{BY})$ decreases the potential energy of the system (i.e., takes away energy from the system).
+Total angular momentum of an isolated system is conserved.
 
 $$
-\begin{gather*}
-    W_{ON} \implies U \; \text{increases} \\
-    W_{BY} \implies U \; \text{decreases}
-\end{gather*}
+    \boxed{\sum \mathbf L = \text{constant}} \qquad \text{(For an isolated system)}
 $$
-
-By following two principles, one can consistently assign a non-relative value to $U$, in which case, $\Delta U$ becomes $U(\mathbf r)$.
 
-- Wherever $F = 0$, $U \equiv 0$ as well.
-- Whenever $F$ does work, potential energy is lost $(\Delta U < 0)$.
-
-## Power
-
-Power is the rate at which work is done or energy is transferred.
-
-$$
-\begin{aligned}
-    & \boxed{P = \dot W} \\[0.4em]
-    \implies & P = \mathbf F \cdot \mathbf v
-\end{aligned}
-$$
+This law emerges from the rotational symmetry of the system.

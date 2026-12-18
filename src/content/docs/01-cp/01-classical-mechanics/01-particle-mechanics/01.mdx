@@ -1,5 +1,5 @@
 ---
-title: Kinematic Quantities
+title: Fundamentals of Classical Mechanics
 ---
 
 import Callout from '@components/Callout.astro';
@@ -8,9 +8,7 @@ import Figure from '@components/Figure.astro';
 import Mermaid from '@components/Mermaid.astro';
 import Toggle from '@components/Toggle.astro';
 
-## Translational Kinematic Quantities
-
-### Position
+## Position
 
 Position is the location of a particle relative to a chosen reference frame.
 
@@ -32,7 +30,11 @@ The coordinates used to specify a particle's position can be linear or angular.
 
 **Angular Coordinates:** Angular coordinates are coordinates that describe location by measuring direction through angles relative to chosen reference lines, planes, or axes. In cylindrical and spherical coordinates, $\theta$ and $\phi$ are angular coordinates.
 
-### Displacement
+### Angular Position
+
+Angular position is the angle between a reference line and a line from the origin to the particle.
+
+## Displacement
 
 Displacement is the change in position of an object.
 
@@ -42,7 +44,7 @@ $$
 
 where $\mathrm d \mathbf r$ is the infinitesimal displacement.
 
-#### Distance
+### Distance
 
 Distance is the total amount of path traveled by an object in space.
 
@@ -58,7 +60,15 @@ $$
     \mathrm d s = |\mathrm d \mathbf r|
 $$
 
-### Velocity
+### Angular Displacement
+
+Angular displacement is the angle through which the body has rotated (revolved or spun) around a center of rotation or axis of rotation. Counterclockwise rotation is considered positive displacement and clockwise rotation is considered negative displacement.
+
+$$
+    \boxed{\boldsymbol \theta = \theta \, \hat{\mathbf n}}
+$$
+
+## Velocity
 
 Velocity is the rate of change of position with respect to time.
 
@@ -67,24 +77,6 @@ $$
 $$
 
 The magnitude of velocity is called **speed** $(v = \Vert \mathbf v \Vert)$.
-
-### Acceleration
-
-Acceleration is the rate of change of velocity with respect to time.
-
-$$
-    \boxed{\mathbf a = \dot{\mathbf v} = \ddot{\mathbf r}}
-$$
-
-## Rotational Kinematic Quantities
-
-### Angular Displacement
-
-Angular displacement is the angle through which the body has rotated (revolved or spun) around a center of rotation or axis of rotation. Counterclockwise rotation is considered positive displacement and clockwise rotation is considered negative displacement.
-
-$$
-    \boxed{\boldsymbol \theta = \theta \, \hat{\mathbf n}}
-$$
 
 ### Angular Velocity
 
@@ -96,10 +88,363 @@ $$
 
 It is associated with rotational or orbital motion.
 
+## Acceleration
+
+Acceleration is the rate of change of velocity with respect to time.
+
+$$
+    \boxed{\mathbf a = \dot{\mathbf v} = \ddot{\mathbf r}}
+$$
+
 ### Angular Acceleration
 
 Rate of change of angular velocity with respect to time.
 
 $$
     \boxed{\boldsymbol \alpha = \dot{\boldsymbol \omega} = \ddot{\theta} \, \hat{\mathbf n}}
+$$
+
+## Mass
+
+Mass is an intrinsic, positive scalar property of a body that quantifies its resistance to acceleration under the action of forces.
+
+**Properties:**
+
+- **Inertia:** Mass measures resistance to acceleration.
+- **Intrinsic:** Mass belongs to the object itself.
+- **Additivity:** Total mass of a system equals the sum of its parts.
+- **Positivity:** Mass is always positive.
+- **Gravitational Equivalence:** In Newtonian gravitation, inertial mass is the same as gravitational mass.
+
+## Moment of Inertia
+
+Moment of inertia is a measure of an object’s resistance to changes in its rotational motion about a given axis.
+
+For discrete masses,
+
+$$
+    \boxed{I = \sum mr^2}
+$$
+
+For continuous mass distributions,
+
+$$
+    \boxed{I = \int r^2 \, \mathrm d m}
+$$
+
+<Toggle title="Examples" open="true">
+
+Thin Rod: 
+
+$$
+    I = \frac{1}{12}ML^2 \qquad \text{(About the perpendicular axis through the center)}
+$$
+
+Thin Plate: 
+
+$$
+    I = \frac{1}{12}M(a^2 + b^2) \qquad \text{(About the perpendicular axis through the center)}
+$$
+
+Solid Sphere: 
+
+$$
+    I = \frac{2}{3}MR^2 \qquad \text{(About any diameter)}
+$$
+
+Spherical Shell:
+
+$$
+    I = \frac{2}{5}MR^2 \qquad \text{(About any diameter)}
+$$
+
+Solid Cylinder: 
+
+$$
+    I = \frac{1}{2}MR^2 \qquad \text{(About the central symmetry axis)}
+$$
+
+Thin Ring:
+
+$$
+    I = MR^2 \qquad \text{(About the central symmetry axis)}
+$$
+
+</Toggle>
+
+### Radius of Gyration
+
+The **radius of gyration** $k$ is the perpendicular distance from an axis at which the entire mass of a body could be concentrated without changing its moment of inertia.
+
+$$
+\boxed{I=Mk^2}
+$$
+
+$$
+\boxed{k=\sqrt{\frac{I}{M}}}
+$$
+
+### Parallel Axis Theorem
+
+The **parallel axis theorem** relates the moment of inertia about an arbitrary axis to that about a parallel axis passing through the center of mass.
+
+$$
+\boxed{I=I_{\mathrm{CM}}+Md^2}
+$$
+
+where $M$ is the total mass of the body and $d$ is the perpendicular distance between the two axes.
+
+### Perpendicular Axis Theorem
+
+For a plane lamina, the moment of inertia about an axis perpendicular to its plane equals the sum of the moments of inertia about two mutually perpendicular axes in its plane, intersecting at the same point.
+
+$$
+\boxed{I_z=I_x+I_y}
+$$
+
+## Momentum
+
+Momentum is a physical quantity that describes the motion of an object and its resistance to being stopped.
+
+Linear momentum is the product of an object's mass and its velocity.
+
+$$
+    \boxed{\mathbf p = m \mathbf v}
+$$
+
+### Angular Momentum
+
+Angular momentum is the quantity that measures rotational motion of an object about a point or axis.
+
+$$
+    \boxed{\mathbf L = \mathbf r \times \mathbf p}
+$$
+
+It is the rotational analogue of linear momentum.
+
+## Force
+
+A force is an action that can cause an object to change its velocity or shape, or to resist other forces, or to cause changes of pressure in a fluid.
+
+$$
+    \boxed{\mathbf F = \dot{\mathbf p}}
+$$
+
+<Toggle title="Examples">
+
+**Gravitational Force:** Gravitational force is the force exerted by gravitational fields.
+
+$$
+    F_g = mg
+$$
+
+**Electric Force:** The electric force is the force exerted by electric fields.
+
+$$
+    F_e = qE
+$$
+
+**Magnetic Force:** The magnetic force is the force exerted by magnetic fields.
+
+$$
+    F_m = qvB \sin \theta
+$$
+
+**Normal Force:** The normal force is the component of a contact force that is perpendicular to the surface that an object contacts.
+
+$$
+    F_n
+$$
+
+**Spring Force:** Spring force is the restoring force produced when a spring or spring-like object is stretched or compressed.
+
+$$
+    F_s = -k x
+$$
+
+**Linear Drag Force:** Linear drag force is the force that resists motion through a fluid and is proportional to velocity.
+
+$$
+    F_d = -bv
+$$
+
+**Quadratic Drag Force:** Quadratic drag force is the force that resists motion through a fluid and is proportional to the square of speed.
+
+$$
+    F_D = \frac{1}{2} \rho v^2 C_D A
+$$
+
+**Dry Friction:** Dry friction is the friction force between two solid surfaces in contact, without lubrication. Given by
+
+$$
+    f =
+    \begin{cases}
+        F \, , & F \leq \mu_s F_n \\
+        \mu_k F_n \, , & F > \mu_s F_n
+    \end{cases}
+$$
+
+</Toggle>
+
+### Conservative Force
+
+A force $\mathbf F$ is conservative if there exists a scalar potential energy function $\phi$ such that
+
+$$
+    \mathbf F = - \nabla \phi
+$$
+
+The properties of a conservative force are:
+
+- **Mechanical Energy Conservation:** A conservative force conserves mechanical energy.
+
+    $$
+        E = K + U = \text{constant}
+    $$
+
+- **Path Independence:** The work done by a conservative force is path independent.
+
+    $$
+        \int_{C_1} \mathbf F \cdot \mathrm d \mathbf r = \int_{C_2} \mathbf F \cdot \mathrm d \mathbf r
+    $$
+
+- **Zero Work in a Loop:** If the conservative force does work in a closed loop, the total work done is zero.
+
+    $$
+        W = \oint \mathbf F \cdot \mathrm d \mathbf r
+    $$
+
+- **Irrotational:** The curl of the conservative force field is zero.
+
+    $$
+        \nabla \times \mathbf F = \mathbf 0
+    $$
+
+### Centripetal Force
+
+Centripetal force is the net force directed toward the center of a curved path that causes an object to follow that path.
+
+$$
+    \mathbf F_c = -m \omega^2 r \hat{\mathbf r}
+$$
+
+Centripetal force is the radial inward component of the net force acting on an object, which causes it to follow a curved path. It is not a separate force, but the name given to the net inward force required for curved motion.
+
+### Central Force
+
+A central force is a force that is directed towards or away from a point.
+
+$$
+    \mathbf F \equiv \mathbf F (\mathbf r) = F(r) \hat{\mathbf r}
+$$
+
+An object moving under the influence of any central force always conserves angular momentum. Central force is conservative if and only if it is spherically symmetric (or rotationally invariant).
+
+### Torque
+
+Torque is the rotational effect produced by a force applied at a distance from a pivot. It is the rotational analogue of force.
+
+$$
+    \boxed{\boldsymbol \tau = \mathbf r \times \mathbf F}
+$$
+
+Torque is also the rate of change of angular momentum with respect to time.
+
+$$
+    \boldsymbol \tau = \dot{\mathbf L}
+$$
+
+## Impulse
+
+Impulse is the change in momentum of an object.
+
+$$
+    \boxed{\mathrm J = \Delta \mathbf p} = \int F \, \mathrm d t
+$$
+
+### Angular Impulse
+
+$$
+    \boxed{\Delta L = \int \tau \, \mathrm d t}
+$$
+
+## Work
+
+In general, work is the change in energy of any physical system.
+
+$$
+    \boxed{W = \Delta E}
+$$
+
+Work is the energy transferred to or from an object via the application of force along a displacement.
+
+$$
+    \boxed{W = \int_C \mathbf F \cdot \mathrm d \mathbf r}
+$$
+
+Work done against a force field $(W_{ON})$ gives energy to the system. Work done by a force field $(W_{BY})$ takes away energy from the system.
+
+$$
+    W_{ON} = -W_{BY}
+$$
+
+## Energy
+
+Energy is the fundamental capacity of an object or a system to do work or to cause change. Energy can exist in various forms such as kinetic energy, potential energy, mass energy, mechanical energy, thermal energy, electrical energy, radiant energy, etc. 
+
+### Kinetic Energy
+
+Kinetic energy is the form of energy that an object possesses due to its motion.
+
+**Translational Kinetic Energy:**
+
+$$
+    \boxed{K = \frac{p^2}{2m} = \frac{1}{2} m v^2}
+$$
+
+**Rotational Kinetic Energy:**
+
+$$
+    \boxed{K = \frac{L^2}{2I} = \frac{1}{2} I \omega^2}
+$$
+
+### Potential Energy
+
+Potential energy is the stored energy an object or system possesses due to its position, arrangement, or state.
+
+It is not possible to directly measure the potential energy of a system in an absolute sense, since potential energy is a relative quantity defined by an arbitrary reference point. Only changes in potential energy $(\Delta U)$  are physically meaningful and measurable.
+
+$$
+    \boxed{\Delta U = -W}
+$$
+
+Potential energy only exists if the force is conservative. Every conservative force has potential energy and a potential energy function associated with it.
+
+$$
+    \mathbf F = -\nabla U
+$$
+
+Work done against a force field $(W_{ON})$ increases the potential energy of the system (i.e., gives energy to the system). Work done by a force field $(W_{BY})$ decreases the potential energy of the system (i.e., takes away energy from the system).
+
+$$
+\begin{gather*}
+    W_{ON} \implies U \; \text{increases} \\
+    W_{BY} \implies U \; \text{decreases}
+\end{gather*}
+$$
+
+By following two principles, one can consistently assign a non-relative value to $U$, in which case, $\Delta U$ becomes $U(\mathbf r)$.
+
+- Wherever $F = 0$, $U \equiv 0$ as well.
+- Whenever $F$ does work, potential energy is lost $(\Delta U < 0)$.
+
+## Power
+
+Power is the rate at which work is done or energy is transferred.
+
+$$
+\begin{aligned}
+    & \boxed{P = \dot W} \\[0.4em]
+    \implies & P = \mathbf F \cdot \mathbf v
+\end{aligned}
 $$
