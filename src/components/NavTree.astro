@@ -11,10 +11,10 @@ interface Props {
   /** Pathname of the page being viewed (trailing slash). */
   current: string;
   /** Native exclusive-accordion group: opening a chapter closes its siblings. */
-  group?: string;
+  depth?: number; // 0 = top level
 }
 
-const { items, current, group = 'phy-nav' } = Astro.props;
+const { items, current, depth = 0 } = Astro.props;
 const currentKey = pathSegments(current).join('/');
 
 /** The item is the current page, or one of its ancestors (matched by filesystem key). */
@@ -33,14 +33,14 @@ const contains = (item: NavItem): boolean =>
       item.children?.length ? (
         <li>
           <details
-            open={contains(item)}
+            open={depth === 0 || contains(item)}
             data-nav-key={item.key}
             data-current={contains(item) ? '' : undefined}
           >
             <summary>
               <span>{item.title}</span>
             </summary>
-            <Self items={item.children} current={current} />
+            <Self items={item.children} current={current} depth={depth + 1}/>
           </details>
         </li>
       ) : (

@@ -1,8 +1,7 @@
 ---
 /**
- * "On this page": a floating toggle at the top right that opens Starlight's own
- * table of contents in a popover panel. Collapsed by default, never takes layout
- * space, and works without a separate mobile variant.
+ * "On this page". At ≥72rem it fills the right column and can be hidden or restored
+ * (state in <html data-toc>, remembered locally). Narrower, it is a collapsed card.
  */
 import TableOfContents from '@astrojs/starlight/components/TableOfContents.astro';
 
@@ -12,100 +11,217 @@ const { toc } = Astro.locals.starlightRoute;
 {
   toc && (
     <phypedia-toc>
-      <details class="toc">
-        <summary aria-label="On this page" title="On this page">
-          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true">
-            <path d="M4 6.5h16M4 12h11M4 17.5h7" />
+      <details class="toc" open>
+        <summary>
+          <span class="label">On this page</span>
+          <svg class="chev" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M6 9l6 6 6-6" />
           </svg>
         </summary>
-        <div class="panel">
+        <div class="body">
           <TableOfContents />
         </div>
       </details>
+
+      <button type="button" class="hide" data-toc-toggle aria-label="Hide table of contents" aria-expanded="true">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <rect x="3.5" y="4.5" width="17" height="15" rx="2.5" />
+          <path d="M14.5 4.5v15" />
+        </svg>
+      </button>
+
+      <button type="button" class="reopen" data-toc-toggle aria-label="Show table of contents" aria-expanded="false" title="On this page">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true">
+          <path d="M4 6.5h16M4 12h11M4 17.5h7" />
+        </svg>
+      </button>
     </phypedia-toc>
   )
 }
 
 <style>
-  .toc {
-    position: fixed;
-    inset-block-start: calc(var(--sl-nav-height) + 0.75rem);
-    inset-inline-end: max(1rem, env(safe-area-inset-right));
-    z-index: calc(var(--sl-z-index-navbar) - 1);
+  phypedia-toc {
+    position: relative;
+    display: block;
   }
   summary {
-    display: grid;
-    place-items: center;
-    width: 2.5rem;
-    height: 2.5rem;
-    margin-inline-start: auto;
-    border: 1px solid var(--phy-border);
-    border-radius: 999px;
-    background: var(--phy-glass);
-    -webkit-backdrop-filter: blur(12px);
-    backdrop-filter: blur(12px);
-    color: var(--phy-muted);
-    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+    padding-block: 0.25rem;
+    color: var(--phy-text-strong);
+    font-size: 0.8rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
     list-style: none;
-    transition: color 0.15s ease, border-color 0.15s ease;
+    cursor: pointer;
   }
   summary::-webkit-details-marker {
     display: none;
   }
-  summary:hover,
-  .toc[open] summary {
-    color: var(--phy-accent-text);
-    border-color: var(--phy-accent);
+  .chev {
+    transition: rotate 0.15s ease;
   }
-  summary:focus-visible {
-    outline: 2px solid var(--phy-accent);
-    outline-offset: 2px;
+  details[open] .chev {
+    rotate: 180deg;
   }
-  .panel {
-    box-sizing: border-box;
-    width: min(20rem, calc(100vw - 2rem));
-    max-height: min(70vh, 32rem);
+  .body {
     margin-block-start: 0.5rem;
-    padding: 0.75rem 1rem;
-    overflow-y: auto;
-    border: 1px solid var(--phy-border);
-    border-radius: 0.75rem;
-    background: var(--phy-elevated);
-    box-shadow: 0 12px 32px -12px rgb(0 0 0 / 0.35);
   }
-  /* Neutral entries: muted text, with the active heading in strong text instead of accent blue. */
-  .panel :global(starlight-toc a) {
+  /* The label above replaces Starlight's own heading; aria-labelledby still resolves. */
+  .body :global(#starlight__on-this-page) {
+    display: none;
+  }
+
+  .hide,
+  .reopen {
+    display: none;
+    place-items: center;
+    width: 2rem;
+    height: 2rem;
+    padding: 0;
+    border: 0;
+    border-radius: 0.5rem;
+    background: transparent;
     color: var(--phy-muted);
+    cursor: pointer;
+    transition: color 0.15s ease, background-color 0.15s ease;
+  }
+  .hide:hover,
+  .reopen:hover {
+    color: var(--phy-text);
+    background: var(--phy-hover);
+  }
+  .hide {
+    position: absolute;
+    inset-block-start: -0.25rem;
+    inset-inline-end: 0;
+  }
+  .reopen {
+    position: fixed;
+    inset-block-start: calc(var(--sl-nav-height) + 0.75rem);
+    inset-inline-end: 1rem;
+    z-index: calc(var(--sl-z-index-navbar) - 1);
+    width: 2.5rem;
+    height: 2.5rem;
+    visibility: visible; /* stays clickable while the hidden column is visibility:hidden */
+    border: 1px solid var(--phy-border);
+    border-radius: 999px;
+    background: var(--phy-glass, var(--phy-elevated));
+    -webkit-backdrop-filter: blur(12px);
+    backdrop-filter: blur(12px);
+  }
+
+  /* Narrow screens: a compact card, collapsed by default. */
+  @media (max-width: 71.99rem) {
+    .toc {
+      padding: 0.5rem 0.9rem;
+      border: 1px solid var(--phy-border);
+      border-radius: 0.75rem;
+    }
+  }
+
+  /* Wide screens: always-open column, hide/show via the buttons. */
+  @media (min-width: 72rem) {
+    summary {
+      pointer-events: none;
+      cursor: default;
+    }
+    .chev {
+      display: none;
+    }
+    .hide {
+      display: inline-grid;
+    }
+    :global(:root[data-toc='closed']) .reopen {
+      display: inline-grid;
+    }
+  }
+
+  .body :global(a) {
+    display: block;
+    padding: 0.3rem 0.6rem;
+    /* border-inline-start: 2px solid transparent; */
+    border-radius: 0.4rem;
+    color: var(--phy-muted);
+    font-size: 0.9rem;
+    line-height: 1.4;
     text-decoration: none;
-    transition: color 0.15s ease;
+    transition: color 0.15s ease, background-color 0.15s ease, border-color 0.15s ease;
   }
-  .panel :global(starlight-toc a:hover) {
-    color: var(--phy-text-strong);
+  .body :global(a:hover) {
+    color: var(--phy-text);
+    background: var(--phy-hover);
   }
-  .panel :global(starlight-toc a[aria-current='true']) {
-    color: var(--phy-text-strong);
+  /* The heading currently in view */
+  .body :global(a[aria-current='true']) {
+    color: var(--phy-accent-text);
+    border-inline-start-color: var(--phy-accent);
+    background: var(--phy-hover);
+    font-weight: 500;
+  }
+
+  /* h2: top-level entries, stronger and spaced apart */
+  .body :global(nav > ul > li > a) {
+    color: var(--phy-text);
+    font-size: 0.95rem;
     font-weight: 600;
+  }
+  .body :global(nav > ul > li + li) {
+    margin-block-start: 0.35rem;
+  }
+
+  /* h3 / h4: nested entries, lighter and smaller, with a guide line */
+  .body :global(ul ul) {
+    margin-inline-start: 0.6rem;
+    padding-inline-start: 0.6rem;
+    border-inline-start: 1px solid var(--phy-border);
+  }
+  .body :global(ul ul a) {
+    font-size: 0.85rem;
+    font-weight: 400;
+  }
+  .body :global(ul ul ul a) {
+    font-size: 0.8rem;
   }
 </style>
 
 <script>
-  /** Closes the panel on outside click, Escape, or after choosing a heading. */
   class PhypediaToc extends HTMLElement {
     connectedCallback() {
+      const root = document.documentElement;
+      const wide = window.matchMedia('(min-width: 72rem)');
       const details = this.querySelector('details');
       if (!details) return;
 
-      document.addEventListener('click', (event) => {
-        if (!details.open || !(event.target instanceof Node)) return;
-        const insidePanel = details.contains(event.target);
-        const choseLink = event.target instanceof Element && event.target.closest('.panel a');
-        if (!insidePanel || choseLink) details.open = false;
+      const sync = () =>
+        this.querySelectorAll('[data-toc-toggle]').forEach((b) =>
+          b.setAttribute('aria-expanded', String(root.dataset.toc !== 'closed')),
+        );
+      // Wide: the list is always open. Narrow: starts collapsed, the reader opens it.
+      const layout = () => {
+        details.open = wide.matches;
+      };
+      layout();
+      sync();
+      wide.addEventListener('change', layout);
+
+      details.querySelector('summary')?.addEventListener('click', (e) => {
+        if (wide.matches) e.preventDefault();
       });
 
-      document.addEventListener('keydown', (event) => {
-        if (event.key !== 'Escape' || !details.open) return;
-        details.open = false;
-        details.querySelector('summary')?.focus();
+      this.addEventListener('click', (e) => {
+        if (!(e.target instanceof Element) || !e.target.closest('[data-toc-toggle]')) return;
+        const next = root.dataset.toc === 'closed' ? 'open' : 'closed';
+        root.dataset.toc = next;
+        try {
+          localStorage.setItem('phy-toc', next);
+        } catch {
+          /* storage unavailable: the choice simply won't persist */
+        }
+        sync();
       });
     }
   }

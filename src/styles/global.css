@@ -17,8 +17,9 @@
   --phy-font-mono: 'JetBrains Mono', ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
 
   /* Layout */
-  --phy-sidebar-width: 20rem;
-  --phy-content-width: 55rem;
+  --phy-sidebar-width: 19rem;
+  --phy-content-width: 56rem;
+  --phy-toc-width: 17rem;
   --phy-header-height: 3.75rem;
 
   /* Dark theme (default until the theme script resolves the preference) */
@@ -86,6 +87,10 @@
 /* -------------------------------------------------------------------------- */
 /* Foundations                                                                */
 /* -------------------------------------------------------------------------- */
+
+* {
+  scrollbar-width: thin;
+}
 
 html {
   scroll-behavior: smooth;
@@ -180,6 +185,7 @@ h2 {
   font-size: clamp(1.4rem, 3vw, 1.65rem);
   padding-bottom: 0.5rem;
 }
+
 h3 {
   font-size: clamp(1.15rem, 2.4vw, 1.3rem);
 }

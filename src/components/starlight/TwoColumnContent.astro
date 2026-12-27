@@ -1,21 +1,95 @@
 ---
 /**
- * Single-column layout. Starlight's default reserves a permanent right column for
- * "On this page"; here the table of contents is a floating toggle (PageSidebar),
- * so the article always gets the full width available to it.
+ * Article + a persistent, collapsible "On this page" column.
+ * ≥72rem: a sticky right column whose width animates to 0 when <html data-toc="closed">.
+ * Narrower: the table of contents becomes a compact card above the article (see PageSidebar).
  */
+const { toc } = Astro.locals.starlightRoute;
 ---
 
-<div class="layout">
-  <div class="main-pane">
-    <slot />
-  </div>
-  <slot name="right-sidebar" />
+<div class="phy-layout" data-has-toc={toc ? '' : undefined}>
+  <div class="phy-main"><slot /></div>
+  {
+    toc && (
+      <aside class="phy-toc-col">
+        <div class="phy-toc-sticky"><slot name="right-sidebar" /></div>
+      </aside>
+    )
+  }
 </div>
 
-<style>
-  .main-pane {
-    isolation: isolate;
+<style is:global>
+  @property --phy-toc-offset {
+    syntax: '<length>';
+    inherits: true;
+    initial-value: 0px;
+  }
+  :root {
+    
+    --phy-toc-offset: var(--phy-toc-width);
+  }
+  :root[data-toc='closed'] {
+    --phy-toc-offset: 0px;
+  }
+
+  .phy-main {
     min-width: 0;
+    isolation: isolate;
+  }
+  .phy-toc-col {
+    min-width: 0;
+  }
+
+  /* Below 72rem: a card above the article. */
+  @media (max-width: 71.99rem) {
+    .phy-layout {
+      display: flex;
+      flex-direction: column;
+    }
+    .phy-toc-col {
+      order: -1;
+    }
+    .phy-toc-sticky {
+      box-sizing: border-box;
+      max-width: var(--sl-content-width);
+      margin-inline: auto;
+      padding: 1rem var(--sl-content-pad-x, 1rem) 0;
+    }
+  }
+
+  /* 72rem and up: the persistent, collapsible right column. */
+  @media (min-width: 72rem) {
+    .phy-layout[data-has-toc] {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) var(--phy-toc-offset);
+      transition: --phy-toc-offset 0.25s ease;
+    }
+    .phy-toc-col {
+      overflow: clip; /* clip, not hidden: hidden would break the sticky child */
+    }
+    .phy-toc-sticky {
+      position: sticky;
+      top: var(--sl-nav-height);
+      box-sizing: border-box;
+      width: var(--phy-toc-width);
+      height: calc(100vh - var(--sl-nav-height));
+      padding: 1.25rem 1rem;
+      overflow-y: auto;
+      scrollbar-width: thin;
+      border-inline-start: 1px solid var(--phy-border);
+      transition: visibility 0s linear 0.25s;
+    }
+    :root:not([data-toc='closed']) .phy-toc-sticky {
+      transition-delay: 0s;
+    }
+    :root[data-toc='closed'] .phy-toc-sticky {
+      visibility: hidden;
+    }
+  }
+
+  @media print {
+    .phy-toc-col {
+      display: none;
+    }
   }
 </style>

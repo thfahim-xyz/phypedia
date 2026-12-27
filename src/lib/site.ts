@@ -179,9 +179,9 @@ export async function getGlobalNav(): Promise<NavItem[]> {
   });
 
   return [
-    { key: 'library', title: 'Library', href: withBase('library') },
+    // { key: 'library', title: 'Library', href: withBase('library') },
     ...domains,
-    { key: 'about', title: 'About', href: withBase('about') },
+    // { key: 'about', title: 'About', href: withBase('about') },
   ];
 }
 
