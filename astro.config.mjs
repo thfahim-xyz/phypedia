@@ -4,6 +4,7 @@ import starlight from '@astrojs/starlight';
 import { satteri } from '@astrojs/markdown-satteri';
 import { satteriMathjax } from 'satteri-mathjax';
 import { SITE } from './src/lib/config.ts';
+import AutoImport from 'astro-auto-import';
 import mdx from '@astrojs/mdx';
 
 // https://astro.build/config
@@ -65,7 +66,7 @@ export default defineConfig({
       {
         tag: 'script',
         content:
-          "try{if(localStorage.getItem('phypedia-sidebar')==='collapsed')document.documentElement.dataset.sidebar='collapsed'}catch(e){}",
+          "try{var d=document.documentElement,s=localStorage.getItem('phy-sidebar'),t=localStorage.getItem('phy-toc');if(!d.dataset.sidebar)d.dataset.sidebar=s==='closed'?'closed':'open';d.dataset.toc=t==='closed'?'closed':'open'}catch(e){var d=document.documentElement;d.dataset.sidebar=d.dataset.sidebar||'open';d.dataset.toc='open'}",
       },
     ],
     expressiveCode: {
@@ -77,5 +78,14 @@ export default defineConfig({
       },
     },
   }),
+  AutoImport({
+    imports: [
+      '@components/Callout.astro',
+      '@components/Columns.astro',
+      '@components/Figure.astro',
+      '@components/Mermaid.astro',
+      '@components/Toggle.astro',
+      ],
+    }),
   mdx()],
 });

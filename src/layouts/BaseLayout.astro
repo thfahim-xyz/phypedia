@@ -23,7 +23,7 @@ const head = [
   ...(title === SITE.title ? [{ tag: 'title' as const, content: SITE.title }] : []),
   // Start collapsed on these pages, whatever the saved preference is.
   ...(sidebar
-    ? [{ tag: 'script' as const, content: "document.documentElement.dataset.sidebar='collapsed'" }]
+    ? [{ tag: 'script' as const, content: "try{var d=document.documentElement,s=localStorage.getItem('phy-sidebar'),t=localStorage.getItem('phy-toc');if(!d.dataset.sidebar)d.dataset.sidebar=s==='closed'?'closed':'open';d.dataset.toc=t==='closed'?'closed':'open'}catch(e){var d=document.documentElement;d.dataset.sidebar=d.dataset.sidebar||'open';d.dataset.toc='open'}" }]
     : []),
 ];
 ---
